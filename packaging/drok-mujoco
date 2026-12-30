@@ -5,10 +5,10 @@ import argparse
 import fcntl
 import hashlib
 import os
-from pathlib import Path
 import subprocess
 import sys
 import sysconfig
+from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1] / "share" / "drok-mujoco"
 LOCK = APP / "requirements.lock"
@@ -59,10 +59,10 @@ def main():
     parser.add_argument("--version", action="version", version="DRoK MuJoCo " + VERSION)
     parser.add_argument("mode", nargs="?", default="field",
                         choices=["field", "control", "demo", "terrain", "check", "setup"],
-                        help="field/control: terrain/flat with Viser, demo/terrain: native viewer, "
+                        help="field/control: terrain/flat with joystick, demo/terrain: native viewer, "
                              "check: four courses without a display, setup: install dependencies")
     parser.add_argument("--no-browser", action="store_true", help="Do not open the control URL")
-    parser.add_argument("--port", type=int, help="Set a local Viser port")
+    parser.add_argument("--port", type=int, help="Set a local joystick port")
     parser.add_argument("--output", type=Path, help="Session output directory for the viewer")
     parser.add_argument("--desktop", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -89,7 +89,7 @@ def main():
         params.append("--terrain")
     if controls:
         port = args.port or (8801 if args.mode == "field" else 8792)
-        params.extend(["--viser", "--port", str(port)])
+        params.extend(["--joystick", "--port", str(port)])
         if not args.no_browser:
             params.append("--open")
     if args.output:

@@ -250,6 +250,7 @@ class Controller:
         return {
             **contacts,
             "actuation": d.actuator_force.round(5).tolist(),
+            "motors": sim.motors.sample(d),
             "ctrl": d.ctrl.round(8).tolist(),
             "joint_rates": d.qvel[sim.velocities].round(6).tolist(),
             "iterations": int(max(d.solver_niter)),

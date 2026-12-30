@@ -2,8 +2,11 @@
 
 import math
 import xml.etree.ElementTree as ET
+
 import mujoco as mj
 import numpy as np
+
+from motors import inventory
 from simulation import SCENE
 
 
@@ -31,12 +34,12 @@ class LightModel:
         for j in self.jids[:10]:
             axis = m.jnt_axis[j]
             parts.append(
-                dict(
-                    name=m.joint(j).name,
-                    axis=("+" if axis.sum() > 0 else "−") + "XYZ"[np.argmax(abs(axis))],
-                    limits=np.degrees(m.jnt_range[j]).round(2).tolist(),
-                    pivot=(m.body_pos[m.jnt_bodyid[j]] * 1000).round(2).tolist(),
-                )
+                {
+                    "name": m.joint(j).name,
+                    "axis": ("+" if axis.sum() > 0 else "−") + "XYZ"[np.argmax(abs(axis))],
+                    "limits": np.degrees(m.jnt_range[j]).round(2).tolist(),
+                    "pivot": (m.body_pos[m.jnt_bodyid[j]] * 1000).round(2).tolist(),
+                }
             )
         self.settings = dict(
             version=mj.__version__,
@@ -50,6 +53,7 @@ class LightModel:
             gravity=m.opt.gravity.tolist(),
             parts=parts,
             meshes=m.nmesh,
+            **inventory(),
         )
 
     def update(self, state):
@@ -63,15 +67,15 @@ class LightModel:
         # Sensor data comes from Ubuntu. Recompute only geometric contacts and FK.
         pairs = [[m.geom(a).name, m.geom(b).name] for a, b in d.contact.geom]
         r = d.body("chassis").xmat.reshape(3, 3)
-        return dict(
-            contacts=pairs,
-            gap=6 + 1000 * (d.joint("slide_a").qpos[0] + d.joint("slide_b").qpos[0]),
-            rpy=np.degrees(
+        return {
+            "contacts": pairs,
+            "gap": 6 + 1000 * (d.joint("slide_a").qpos[0] + d.joint("slide_b").qpos[0]),
+            "rpy": np.degrees(
                 [
                     math.atan2(r[2, 1], r[2, 2]),
                     math.asin(float(np.clip(-r[2, 0], -1, 1))),
                     math.atan2(r[1, 0], r[0, 0]),
                 ]
             ).tolist(),
-            fk_mm=1000 * float(np.linalg.norm(d.site("tcp").xpos - state["tcp"])),
-        )
+            "fk_mm": 1000 * float(np.linalg.norm(d.site("tcp").xpos - state["tcp"])),
+        }

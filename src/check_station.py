@@ -160,22 +160,30 @@ def browser_run(browser, out, url):
     page.close()
 
 
-def run():
+def run(*, joystick=False, terrain=False, driver=browser_run, executable=None):
     (ROOT / "checks").mkdir(exist_ok=True)
     out = Path(tempfile.mkdtemp(dir=ROOT / "checks", prefix="control-"))
     print(out, flush=True)
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
-    args = [str(ROOT / "control.sh"), "--output", str(out), "--port", str(port)]
+    if executable:
+        args = [str(executable.resolve()), "field" if terrain else "control", "--no-browser"]
+    else:
+        args = [str(ROOT / "mujoco.sh"), "--joystick" if joystick else "--viser"]
+        if terrain:
+            args.append("--terrain")
+    args.extend(["--output", str(out), "--port", str(port)])
     # Only launch a test window in an isolated Xvfb display.
     if not Path(os.environ.get("XAUTHORITY", "")).parent.name.startswith("xvfb-run."):
+        assert not executable, "use xvfb-run for the installed launcher"
         args.append("--headless")
     with (out / "window.log").open("w") as log:
         proc = subprocess.Popen(args, cwd=ROOT, stdout=log, stderr=log)
     try:
         status = wait_data(out / "station.json", lambda s: s["packets"] >= 1, 45)
         assert status["url"] == f"http://127.0.0.1:{port}/"
+        assert status["joystick"] == joystick and status["terrain"] == terrain
         with sync_playwright() as pw:
             exe = shutil.which("google-chrome")
             if sys.platform == "darwin":
@@ -193,7 +201,7 @@ def run():
                 args=options if sys.platform == "linux" else [],
             )
             try:
-                browser_run(browser, out, status["url"])
+                driver(browser, out, status["url"])
             except Exception:
                 if browser.contexts and browser.contexts[0].pages:
                     browser.contexts[0].pages[0].screenshot(path=str(out / "failure.png"))

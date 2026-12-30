@@ -443,7 +443,7 @@
       <geom name="belt_main_right__pad_60" pos="0.192769 -0.1836 -0.08834" quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.092 0.109 0.124 1" density="0" mesh="tread_right_pad" />
       <body name="drive_left" pos="0.275 0.1836 0">
         <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.41" diaginertia="0.00149774 0.000798209 0.000798209" />
-        <joint name="drive_left_spin" actuatorfrcrange="-14 14" damping="0.006" axis="0 1 0" armature="0.00014" />
+        <joint name="drive_left_spin" actuatorfrcrange="-38 38" damping="0.006" axis="0 1 0" armature="0.004" />
         <geom name="col_drive_left_0" size="0.0974" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" priority="1" friction="0.1 .001 .0001" contype="2" conaffinity="1" />
         <geom name="drive_left_metal" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.51 0.56 0.6 1" density="0" mesh="drive_left_metal" />
       </body>
@@ -483,7 +483,7 @@
       </body>
       <body name="front_left" pos="0.275 0.2306 0">
         <inertial pos="0.098 0 0" quat="0.5 0.5 0.5 0.5" mass="0.88" diaginertia="0.00844074 0.007425 0.00131274" />
-        <joint name="lift_front_left" range="-0.4886921905584123 1.9896753472735358" actuatorfrcrange="-28 28" damping="0.15" axis="0 -1 0" armature="0.002" />
+        <joint name="lift_front_left" range="-0.4886921905584123 1.9896753472735358" actuatorfrcrange="-76 76" damping="0.15" axis="0 -1 0" armature="0.01152" />
         <geom name="col_front_left_0" size="0.1025 0.0185 0.0525" pos="0.11 0 0" type="box" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" contype="16" conaffinity="9" />
         <geom name="front_left_dark" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.128 0.151 0.175 1" density="0" mesh="front_left_dark" />
         <geom name="front_left_metal" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.51 0.56 0.6 1" density="0" mesh="front_left_metal" />
@@ -596,7 +596,7 @@
       </body>
       <body name="rear_left" pos="-0.275 0.2306 0">
         <inertial pos="-0.098 0 0" quat="0.5 0.5 0.5 0.5" mass="0.88" diaginertia="0.00844074 0.007425 0.00131274" />
-        <joint name="lift_rear_left" range="-0.4886921905584123 1.9896753472735358" actuatorfrcrange="-28 28" damping="0.15" axis="0 1 0" armature="0.002" />
+        <joint name="lift_rear_left" range="-0.4886921905584123 1.9896753472735358" actuatorfrcrange="-76 76" damping="0.15" axis="0 1 0" armature="0.01152" />
         <geom name="col_rear_left_0" size="0.1025 0.0185 0.0525" pos="-0.11 0 0" type="box" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" contype="16" conaffinity="9" />
         <geom name="rear_left_dark" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.128 0.151 0.175 1" density="0" mesh="rear_left_dark" />
         <geom name="rear_left_metal" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.51 0.56 0.6 1" density="0" mesh="rear_left_metal" />
@@ -709,7 +709,7 @@
       </body>
       <body name="drive_right" pos="0.275 -0.1836 0">
         <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.41" diaginertia="0.00149774 0.000798209 0.000798209" />
-        <joint name="drive_right_spin" actuatorfrcrange="-14 14" damping="0.006" axis="0 1 0" armature="0.00014" />
+        <joint name="drive_right_spin" actuatorfrcrange="-38 38" damping="0.006" axis="0 1 0" armature="0.004" />
         <geom name="col_drive_right_0" size="0.0974" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" priority="1" friction="0.1 .001 .0001" contype="2" conaffinity="1" />
         <geom name="drive_right_metal" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.51 0.56 0.6 1" density="0" mesh="drive_right_metal" />
       </body>
@@ -749,7 +749,7 @@
       </body>
       <body name="front_right" pos="0.275 -0.2306 0">
         <inertial pos="0.098 0 0" quat="0.5 0.5 0.5 0.5" mass="0.88" diaginertia="0.00844074 0.007425 0.00131274" />
-        <joint name="lift_front_right" range="-0.4886921905584123 1.9896753472735358" actuatorfrcrange="-28 28" damping="0.15" axis="0 -1 0" armature="0.002" />
+        <joint name="lift_front_right" range="-0.4886921905584123 1.9896753472735358" actuatorfrcrange="-76 76" damping="0.15" axis="0 -1 0" armature="0.01152" />
         <geom name="col_front_right_0" size="0.1025 0.0185 0.0525" pos="0.11 0 0" type="box" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" contype="16" conaffinity="9" />
         <geom name="front_right_dark" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.128 0.151 0.175 1" density="0" mesh="front_right_dark" />
         <geom name="front_right_metal" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.51 0.56 0.6 1" density="0" mesh="front_right_metal" />
@@ -862,7 +862,7 @@
       </body>
       <body name="rear_right" pos="-0.275 -0.2306 0">
         <inertial pos="-0.098 0 0" quat="0.5 0.5 0.5 0.5" mass="0.88" diaginertia="0.00844074 0.007425 0.00131274" />
-        <joint name="lift_rear_right" range="-0.4886921905584123 1.9896753472735358" actuatorfrcrange="-28 28" damping="0.15" axis="0 1 0" armature="0.002" />
+        <joint name="lift_rear_right" range="-0.4886921905584123 1.9896753472735358" actuatorfrcrange="-76 76" damping="0.15" axis="0 1 0" armature="0.01152" />
         <geom name="col_rear_right_0" size="0.1025 0.0185 0.0525" pos="-0.11 0 0" type="box" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" contype="16" conaffinity="9" />
         <geom name="rear_right_dark" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.128 0.151 0.175 1" density="0" mesh="rear_right_dark" />
         <geom name="rear_right_metal" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.51 0.56 0.6 1" density="0" mesh="rear_right_metal" />
@@ -974,40 +974,40 @@
         </body>
       </body>
       <body name="base_link" pos="0.27 0 0.08">
-        <inertial pos="-2.98139e-07 -2.57706e-05 -0.00630074" quat="0.001269 0.707106 -0.00156184 0.707105" mass="0.254615" diaginertia="0.00029223 0.000175252 0.000174917" />
+        <inertial pos="-1.149090793957e-07 -9.932534560977e-06 -0.009649739886469" quat="0.9999979942056 9.799367226877e-05 1.389491115868e-06 -0.002000494957277" mass="0.660615" diaginertia="0.0004499681768143 0.0004503030877655 0.0005853620890623" />
         <geom name="base_link" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.81 0.085 0.065 1" density="0" mesh="base_link" />
         <geom name="col_base_link_0" size="0.037 0.024" pos="0 0 -0.012" type="cylinder" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" contype="8" conaffinity="29" />
         <body name="link_1" pos="0 0 0.016">
           <inertial pos="0 0 0.0253615" quat="0.707107 0.707107 0 0" mass="0.216802" diaginertia="0.000730974 0.000654803 0.000201214" />
-          <joint name="joint_1" range="-2.530727415391778 2.530727415391778" actuatorfrcrange="-30 30" damping="0.35" armature="0.004" />
+          <joint name="joint_1" range="-2.530727415391778 2.530727415391778" actuatorfrcrange="-40 40" damping="0.35" armature="0.004" />
           <geom name="link_1" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.128 0.151 0.175 1" density="0" mesh="link_1" />
           <geom name="col_link_1_0" size="0.024 0.0505 0.023" pos="0 0 0.025" type="box" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" contype="8" conaffinity="29" />
           <body name="link_2" pos="0 0 0.0600000000909806">
-            <inertial pos="3.86749e-07 -0.000871041 0.118718" quat="0.707099 -0.00284248 0.00283925 0.707103" mass="1.02325" diaginertia="0.00108488 0.00104098 0.000813709" />
-            <joint name="joint_2" range="-1.6580627893946132 1.6231562043547265" actuatorfrcrange="-45 45" damping="0.65" axis="0 -1 0" armature="0.004" />
+            <inertial pos="1.765715177914e-07 -0.001348708400781 0.1176032095929" quat="0.7070866092902 0.005341919443237 0.7070865996484 0.005341484510027" mass="2.24125" diaginertia="0.002418331652963 0.03513073197543 0.03581205862822" />
+            <joint name="joint_2" range="-1.6580627893946132 1.6231562043547265" actuatorfrcrange="-80 80" damping="0.65" axis="0 -1 0" armature="0.00576" />
             <geom name="link_2" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.79 0.81 0.82 1" density="0" mesh="link_2" />
             <geom name="col_link_2_0" size="0.037 0.0535" quat="0.707107 0.707107 0 0" type="cylinder" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" contype="8" conaffinity="29" />
             <geom name="col_link_2_1" size="0.02 0.145" pos="0 0 0.175" type="cylinder" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" contype="8" conaffinity="29" />
             <geom name="col_link_2_2" size="0.035 0.0295" pos="0 0 0.35" quat="0.707107 0.707107 0 0" type="cylinder" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" contype="8" conaffinity="29" />
             <body name="link_3" pos="0 0 0.350000000310628">
-              <inertial pos="-0.064727 0.000117122 0.0756553" quat="0.667495 -0.226908 -0.227064 0.671867" mass="0.41976" diaginertia="0.000607579 0.000520374 0.000215717" />
-              <joint name="joint_3" range="-3.12413936106985 0.6283185307179586" actuatorfrcrange="-33 33" damping="0.42" axis="0 -1 0" armature="0.004" />
+              <inertial pos="-0.07276902214484 7.288036715817e-05 0.1520189873334" quat="0.5318432595656 0.5296178305815 0.4685227959916 -0.465976491275" mass="0.73516" diaginertia="0.0004153538071856 0.006366225880733 0.006533805912041" />
+              <joint name="joint_3" range="-3.12413936106985 0.6283185307179586" actuatorfrcrange="-40 40" damping="0.42" axis="0 -1 0" armature="0.004" />
               <geom name="link_3" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.19 0.23 0.27 1" density="0" mesh="link_3" />
               <geom name="col_link_3_0" size="0.0465 0.0275 0.021" pos="-0.038 0 0.024" type="box" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" contype="8" conaffinity="29" />
               <geom name="col_link_3_1" size="0.021 0.109" pos="-0.083472 0 0.155" type="cylinder" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" contype="8" conaffinity="29" />
               <body name="link_4" pos="-0.083472071148278 1.39946780669566E-05 0.275646856718986">
-                <inertial pos="0.000263294 -0.00361321 0.0278837" quat="0.69549 0.127226 -0.127854 0.695529" mass="0.0755804" diaginertia="3.76922e-05 2.77602e-05 2.29446e-05" />
-                <joint name="joint_4" range="-2.8797932657906435 2.8797932657906435" actuatorfrcrange="-8 8" damping="0.09" axis="0 0 -1" armature="0.00045" />
+                <inertial pos="5.089734891468e-05 -0.0006984694298845 0.03443103848551" quat="-0.5260565519695 -0.4731374602997 0.5353164003303 0.4613478073304" mass="0.3909804" diaginertia="0.0001587202923089 0.0001834255275931 0.0001900061202109" />
+                <joint name="joint_4" range="-2.8797932657906435 2.8797932657906435" actuatorfrcrange="-34 34" damping="0.09" axis="0 0 -1" armature="0.00045" />
                 <geom name="link_4" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.81 0.085 0.065 1" density="0" mesh="link_4" />
                 <geom name="col_link_4_0" size="0.024 0.021" pos="0 0 0.022" type="cylinder" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" contype="8" conaffinity="29" />
                 <body name="link_5" pos="0 -1.40908325965694E-05 0.0360000000000001">
-                  <inertial pos="0.000276756 0.00740062 0.0378757" quat="0.619659 0.340364 -0.340082 0.620096" mass="0.0701421" diaginertia="3.5453e-05 2.78198e-05 2.45735e-05" />
-                  <joint name="joint_5" range="-1.5707963267948966 1.5707963267948966" actuatorfrcrange="-8 8" damping="0.09" axis="0 -1 0" armature="0.00045" />
+                  <inertial pos="5.963052713489e-05 0.001594555752089 0.05287943137606" quat="0.312997050877 0.6399190181628 0.6263951191642 -0.3164895749044" mass="0.3255421" diaginertia="0.000118793564351 0.0001387145154386 0.0001452226823967" />
+                  <joint name="joint_5" range="-1.5707963267948966 1.5707963267948966" actuatorfrcrange="-34 34" damping="0.09" axis="0 -1 0" armature="0.00045" />
                   <geom name="link_5" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.79 0.81 0.82 1" density="0" mesh="link_5" />
                   <geom name="col_link_5_0" size="0.024 0.032" pos="0 0 0.04" type="cylinder" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" contype="8" conaffinity="29" />
                   <body name="link_6" pos="0 1.50071597443805E-05 0.079">
                     <inertial pos="-3.61895e-07 -3.37398e-06 -0.00430716" quat="0.037713 0.706093 -0.037844 0.7061" mass="0.00659379" diaginertia="1.2172e-06 6.73539e-07 6.644e-07" />
-                    <joint name="joint_6" range="-3.0543261909900767 3.0543261909900767" actuatorfrcrange="-5 5" damping="0.04" axis="0 0 -1" armature="0.00045" />
+                    <joint name="joint_6" range="-3.0543261909900767 3.0543261909900767" actuatorfrcrange="-3 3" damping="0.04" axis="0 0 -1" armature="0.00045" />
                     <geom name="link_6" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.98 0.55 0.105 1" density="0" mesh="link_6" />
                     <geom name="col_link_6_0" size="0.017 0.0045" pos="0 0 -0.005" type="cylinder" rgba="0 0 0 0" group="3" solref=".006 1" solimp=".95 .995 .001" contype="8" conaffinity="29" />
                     <body name="tool_base" pos="0 0 0.004">
@@ -1033,7 +1033,7 @@
                       </body>
                       <body name="pinion" pos="0 0 0.07">
                         <inertial pos="0 0 -0.015" quat="0.5 0.5 -0.5 0.5" mass="0.026" diaginertia="5.30833e-06 4.35283e-06 4.35283e-06" />
-                        <joint name="pinion_turn" actuatorfrcrange="-1.5 1.5" damping="0.0003" armature="9e-06" />
+                        <joint name="pinion_turn" actuatorfrcrange="-1.5 1.5" damping="0.0003" armature="0.00012" />
                         <geom name="grip_gear" quat="0.707065 -0.00771319 0.707065 0.00771319" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.51 0.56 0.6 1" density="0" mesh="grip_gear" />
                       </body>
                       <body name="grasp_center" pos="-0.000706858347058 0 0.155">
@@ -1090,19 +1090,19 @@
     <joint joint1="slide_a" joint2="pinion_turn" polycoef="0 0.00765 0 0 0" solref=".004 1" solimp=".99988 .99996 .001" />
   </equality>
   <actuator>
-    <position name="J1_base" joint="joint_1" kp="190" kv="16" ctrlrange="-2.530727415391778 2.530727415391778" forcerange="-30 30" />
-    <position name="J2_shoulder" joint="joint_2" kp="320" kv="22" ctrlrange="-1.6580627893946132 1.6231562043547265" forcerange="-45 45" />
-    <position name="J3_elbow" joint="joint_3" kp="225" kv="13" ctrlrange="-3.12413936106985 0.6283185307179586" forcerange="-33 33" />
-    <position name="J4_forearm" joint="joint_4" kp="24" kv="1.15" ctrlrange="-2.8797932657906435 2.8797932657906435" forcerange="-8 8" />
-    <position name="J5_wrist" joint="joint_5" kp="52" kv="2.25" ctrlrange="-1.5707963267948966 1.5707963267948966" forcerange="-8 8" />
-    <position name="J6_tool" joint="joint_6" kp="14" kv="0.6" ctrlrange="-3.0543261909900767 3.0543261909900767" forcerange="-5 5" />
-    <position name="front_left" joint="lift_front_left" kp="126" kv="3.7" ctrlrange="-0.4886921905584123 1.9896753472735358" forcerange="-28 28" />
-    <position name="front_right" joint="lift_front_right" kp="126" kv="3.7" ctrlrange="-0.4886921905584123 1.9896753472735358" forcerange="-28 28" />
-    <position name="rear_left" joint="lift_rear_left" kp="126" kv="3.7" ctrlrange="-0.4886921905584123 1.9896753472735358" forcerange="-28 28" />
-    <position name="rear_right" joint="lift_rear_right" kp="126" kv="3.7" ctrlrange="-0.4886921905584123 1.9896753472735358" forcerange="-28 28" />
+    <position name="J1_base" joint="joint_1" kp="190" kv="16" ctrlrange="-2.530727415391778 2.530727415391778" forcerange="-40 40" />
+    <position name="J2_shoulder" joint="joint_2" kp="320" kv="22" ctrlrange="-1.6580627893946132 1.6231562043547265" forcerange="-80 80" />
+    <position name="J3_elbow" joint="joint_3" kp="225" kv="13" ctrlrange="-3.12413936106985 0.6283185307179586" forcerange="-40 40" />
+    <position name="J4_forearm" joint="joint_4" kp="24" kv="1.15" ctrlrange="-2.8797932657906435 2.8797932657906435" forcerange="-34 34" />
+    <position name="J5_wrist" joint="joint_5" kp="52" kv="2.25" ctrlrange="-1.5707963267948966 1.5707963267948966" forcerange="-34 34" />
+    <position name="J6_tool" joint="joint_6" kp="14" kv="0.6" ctrlrange="-3.0543261909900767 3.0543261909900767" forcerange="-3 3" />
+    <position name="front_left" joint="lift_front_left" kp="126" kv="3.7" ctrlrange="-0.4886921905584123 1.9896753472735358" forcerange="-76 76" />
+    <position name="front_right" joint="lift_front_right" kp="126" kv="3.7" ctrlrange="-0.4886921905584123 1.9896753472735358" forcerange="-76 76" />
+    <position name="rear_left" joint="lift_rear_left" kp="126" kv="3.7" ctrlrange="-0.4886921905584123 1.9896753472735358" forcerange="-76 76" />
+    <position name="rear_right" joint="lift_rear_right" kp="126" kv="3.7" ctrlrange="-0.4886921905584123 1.9896753472735358" forcerange="-76 76" />
     <position name="jaw_open_m" joint="slide_a" kp="3000" kv="43" ctrlrange="0 0.059" forcerange="-60 60" />
-    <velocity name="drive_left" joint="drive_left_spin" kv="4.6" ctrlrange="-5 5" forcerange="-14 14" />
-    <velocity name="drive_right" joint="drive_right_spin" kv="4.6" ctrlrange="-5 5" forcerange="-14 14" />
+    <velocity name="drive_left" joint="drive_left_spin" kv="4.6" ctrlrange="-5 5" forcerange="-38 38" />
+    <velocity name="drive_right" joint="drive_right_spin" kv="4.6" ctrlrange="-5 5" forcerange="-38 38" />
   </actuator>
   <keyframe>
     <key name="ready" qpos="0 0 0.098 1 0 0 0 0 0 0 0 0 0 0 0.480215138129 0 0.928016269355 0 0 0 0 0 0 0 0 0.480215138129 0 0.928016269355 0 0 1.16937059884 -2.46091424531 0.541052068118 -0.209439510239 -0.314159265359 0.035 0.035 4.57516339869" ctrl="0 1.16937059884 -2.46091424531 0.541052068118 -0.209439510239 -0.314159265359 0.480215138129 0.480215138129 0.928016269355 0.928016269355 0.035 0 0" />

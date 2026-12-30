@@ -7,6 +7,8 @@ from pathlib import Path
 import mujoco as mj
 import numpy as np
 
+from motors import MotorLimits
+
 ROOT = Path(__file__).resolve().parents[1]
 SCENE = ROOT / "models" / "scene.xml"
 # Debian installs immutable assets under /usr/share. Source checkouts stay self-contained.
@@ -150,6 +152,7 @@ class Simulation:
         ].astype(int)
         if len(self.report_q) != 38:
             raise ValueError("DROK joint order has changed")
+        self.motors = MotorLimits(self.m)
         self.d = mj.MjData(self.m)
         self.dt = self.m.opt.timestep
         self.jids = self.m.actuator_trnid[:, 0]
@@ -209,10 +212,12 @@ class Simulation:
                 self.target, self.segment = demo(self.elapsed)
             move = self.speed * delta
             self.d.ctrl[:] += np.clip(self.target - self.d.ctrl, -move, move)
-            mj.mj_step(self.m, self.d, nstep=n)
+            self.motors.step(self.d, n)
             steps -= n
 
     def prepare(self):
+        # Synchronize displayed effort with the new velocity, including after reset.
+        self.motors.apply(self.d)
         mj.mj_forward(self.m, self.d)
         self.belts.paint(self.d)
 

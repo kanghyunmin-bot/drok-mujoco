@@ -38,7 +38,7 @@ def write_status(path, data):
 class Bridge:
     """Only this side writes controls, on the simulation thread."""
 
-    def __init__(self, sim, folder, port, launch_browser):
+    def __init__(self, sim, folder, port, launch_browser, *, joystick=False):
         from arm_control import Controller
 
         self.controller = Controller(sim)
@@ -67,6 +67,8 @@ class Bridge:
         ]
         if sim.terrain:
             args.append("--terrain")
+        if joystick:
+            args.append("--joystick")
         if launch_browser:
             args.append("--open")
         # The browser owns a WebGL context independent of the native GLFW window.

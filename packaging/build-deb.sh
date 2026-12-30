@@ -20,7 +20,8 @@ install -m644 VERSION requirements.lock "$app/"
 install -m644 models/{darm.urdf,drok.urdf,scene.xml} "$app/models/"
 install -m644 models/meshes/*.{STL,stl} "$app/models/meshes/"
 install -m644 models/terrain/*.{xml,msh,png,npz,npy,bin} "$app/models/terrain/"
-install -m644 src/{arm_control,bridge,check_field,check_terrain,desktop,field,light_model,native,simulation,station,terrain,web_scene}.py "$app/src/"
+install -m644 src/{arm_control,bridge,check_field,check_terrain,desktop,field,joystick,light_model,motors,native,orbit_view,projection,simulation,station,terrain,web_scene}.py "$app/src/"
+install -m644 src/{drok.svg,joystick.html,joystick.css,joystick.js} "$app/src/"
 install -Dm755 packaging/drok-mujoco "$base/usr/bin/drok-mujoco"
 install -Dm644 packaging/drok-mujoco.desktop "$base/usr/share/applications/drok-mujoco.desktop"
 install -Dm644 src/drok.svg "$base/usr/share/icons/hicolor/scalable/apps/drok-mujoco.svg"
@@ -43,7 +44,7 @@ Homepage: https://github.com/kanghyunmin-bot/drok-mujoco
 Installed-Size: $(du -sk --apparent-size "$base/usr" | cut -f1)
 Depends: python3 (>= 3.12), python3 (<< 3.15), python3-venv, ca-certificates, libgl1, libegl1, libgl1-mesa-dri, libx11-6, libxrandr2, libxcursor1, libxi6, libxinerama1, libxxf86vm1
 Suggests: x-www-browser, fonts-noto-cjk
-Description: DRoK tracked robot simulator with MuJoCo and local Viser controls
+Description: DRoK tracked robot simulator with MuJoCo and local joystick controls
  Explore four terrain courses, drive the tracked base and move the arm
  by dragging its gripper. A desktop session is needed for visualization.
  The first launch downloads hash-checked Python wheels into a per-user

@@ -74,6 +74,11 @@ def loose_stones(root):
 
 def belt_supports(root):
     """Fill gaps between wheel contacts with light, drive-coupled virtual rollers."""
+    # Extra support contacts resist differential steering. Scale the velocity
+    # gain to a 38 N·m request at a full 3.7 rad/s error, before motor limits.
+    for side in ("left", "right"):
+        servo = root.find(f"./actuator/velocity[@name='drive_{side}']")
+        servo.set("kv", str(float(servo.get("forcerange").split()[1]) / 3.7))
     chassis = root.find(".//body[@name='chassis']")
     key = root.find("./keyframe/key")
     ready = key.get("qpos").split()
@@ -161,4 +166,4 @@ def robot_contacts(m, d, robot_end):
         normal += max(0.0, wrench[0])
         pts.append(c.pos.round(5).tolist())
         pairs.append([m.geom(a).name, m.geom(b).name])
-    return dict(contacts=pairs, contact_pts=pts, load_n=round(float(normal), 3))
+    return {"contacts": pairs, "contact_pts": pts, "load_n": round(float(normal), 3)}

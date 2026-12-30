@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRoK · MuJoCo</title>
+<link rel="icon" href="/drok.svg">
+<link rel="stylesheet" href="/ui.css">
+<script defer src="/ui.js"></script>
+</head>
+<body>
+<header>
+  <img src="/drok.svg" width="34" height="34" alt="">
+  <h1>DROK</h1><span class="sep"></span><span id="sceneTitle">평지</span>
+  <div class="course" id="courses" hidden><button data-course="road">비포장도로</button><button data-course="stairs">계단</button><button data-course="curve">곡면</button><button data-course="gravel">자갈밭</button></div>
+  <div class="spacer"></div>
+  <span id="network"><i></i><span id="status">시뮬레이션 연결 중</span></span>
+  <span class="sep"></span>
+  <button id="pause" data-op="pause" disabled><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg><span>일시정지</span></button>
+  <button id="reset" data-op="reset" disabled><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 1 7"/></svg>초기화</button>
+</header>
+<main>
+  <section id="left">
+    <div id="toolbar">
+      <div class="switcher" role="group" aria-label="화면">
+        <button id="native" class="active" aria-pressed="true">MuJoCo</button>
+        <button id="simple" aria-pressed="false">Viser 3D</button>
+      </div>
+      <div id="cams" hidden><button data-cam="전체">전체</button><button data-cam="측면">측면</button><button data-cam="상단">상단</button><button data-cam="손끝">손끝</button></div>
+      <span id="imgstat"></span>
+      <div class="spacer"></div>
+      <button id="info" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>물리 정보</button>
+    </div>
+    <div id="stage">
+      <iframe hidden id="viz" allow="fullscreen" title="DROK Viser 3D"></iframe>
+      <div id="view">
+        <div id="film"><canvas id="picture" aria-label="Ubuntu 실시간 MuJoCo · 빈 곳 드래그로 회전, 휠로 확대, 우측 버튼으로 이동"></canvas><div id="handle" hidden></div></div>
+        <span id="wait">MuJoCo 화면을 불러오는 중</span>
+      </div>
+      <div id="offline">MuJoCo에 연결하고 있습니다</div>
+    </div>
+  </section>
+  <aside id="panel" aria-label="조이스틱 조종">
+    <section class="control">
+      <h3><svg viewBox="0 0 24 24"><path d="M12 3v6M4 16V9h16v7M4 16h3m13 0h-3"/></svg>그리퍼<span class="spacer"></span><output><b id="gap">—</b> mm</output></h3>
+      <div class="split"><button data-op="open" disabled><svg viewBox="0 0 24 24"><path d="M3 12h18M8 7l-5 5 5 5m8-10 5 5-5 5"/></svg>열기</button>
+      <button data-op="close" disabled><svg viewBox="0 0 24 24"><path d="M2 12h8m4 0h8M6 8l4 4-4 4m12-8-4 4 4 4"/></svg>닫기</button></div>
+      <small id="gripHelp"><i></i>화면에서 손끝을 잡고 드래그</small>
+    </section>
+    <section class="control joystick">
+      <h3><svg viewBox="0 0 24 24"><path d="M5 16h14l2 4H3zM12 16V9"/><circle cx="12" cy="6" r="3"/></svg>주행<span class="spacer"></span><small id="speed">정지</small></h3>
+      <div id="stick" role="application" tabindex="0" aria-label="주행 조이스틱" title="드래그 또는 W A S D · 놓으면 정지">
+        <div class="padlines"></div>
+        <svg viewBox="0 0 200 200"><path d="M93 21l7-7 7 7M93 179l7 7 7-7M21 93l-7 7 7 7M179 93l7 7-7 7"/></svg>
+        <div id="thumb"><div></div></div>
+      </div>
+      <small class="centered">드래그하거나 W A S D · 놓으면 정지</small>
+    </section>
+    <section class="control flippers">
+      <h3><svg viewBox="0 0 24 24"><path d="M3 6l5 9h8l5-9M8 19h8"/><circle cx="8" cy="15" r="1.5"/><circle cx="16" cy="15" r="1.5"/></svg>플리퍼</h3>
+      <label for="front">앞<span class="spacer"></span><output id="frontValue">—</output></label>
+      <input type="range" min="-28" max="114" step="1" value="28" id="front" disabled>
+      <label for="rear">뒤<span class="spacer"></span><output id="rearValue">—</output></label>
+      <input type="range" min="-28" max="114" step="1" value="53" id="rear" disabled>
+    </section>
+    </div>
+  </aside>
+  <aside id="diagnostics" hidden>
+    <div class="pad intro"><div class="row"><h2>MuJoCo</h2><span class="tag" id="mode">대기</span><button id="hideInfo" aria-label="닫기">×</button></div>
+      <div class="row info"><span id="solver">물리 엔진</span><span id="simtime">— s</span></div>
+    </div>
+    <div class="switcher data-switch" role="group" aria-label="물리 정보 종류">
+      <button class="active" id="jointTab" aria-pressed="true" aria-controls="jointInfo">관절과 접촉</button>
+      <button id="motorTab" aria-pressed="false" aria-controls="motorInfo">모터 16대</button>
+    </div>
+    <section id="motorInfo" hidden>
+      <div class="motor-detail">
+        <div class="row"><h3 id="motorTitle"></h3><a id="motorSource" target="_blank" rel="noopener noreferrer">제조사 제원 ↗</a></div>
+        <div id="motorSpecs"></div>
+        <div id="transmission"></div>
+        <div class="row"><span id="axisLimit"></span><a id="peakSource" target="_blank" rel="noopener noreferrer" hidden>피크 근거 ↗</a></div>
+      </div>
+      <div class="row readings"><b>출력축 추정값</b><span id="motorStatus"></span></div>
+      <table id="motorTable" aria-label="모터별 회전수와 추정 토크, 현재 한도, 정격과 피크">
+        <thead><tr><th>위치 · 모델</th><th>rpm</th><th>토크</th><th>한도</th><th>정격 / 피크</th></tr></thead>
+        <tbody id="motors"></tbody>
+      </table>
+      <p class="motor-note">토크 단위는 N·m입니다. 행을 선택하면 해당 모터의 제원과 전달 조건이 보입니다. A와 B는 같은 축의 부하를 절반씩 맡는다고 가정합니다. 번호는 화면용이며 열 한도는 미검증입니다.</p>
+    </section>
+    <div id="jointInfo">
+    <section class="pad tip">
+      <div class="row"><h3>손끝 위치 <small>mm</small></h3><span id="error">—</span></div>
+      <div id="xyz"><div><span>X</span><strong id="x">—</strong></div><div><span>Y</span><strong id="y">—</strong></div><div><span>Z</span><strong id="z">—</strong></div></div>
+      <div class="row" id="goalrow" hidden><span>목표</span><span id="goal"></span></div>
+    </section>
+    <section class="pad joints">
+      <div class="row"><h3>팔 관절 <small>°</small></h3><button class="text" id="demo" data-op="demo" disabled>자동 시연 ▷</button></div>
+      <table aria-label="팔 관절 각도"><thead><tr><th>회전축</th><th>목표</th><th>현재</th><th>차이</th></tr></thead><tbody id="arms"></tbody></table>
+      <div class="row explain" id="about">관절을 선택하면 회전축과 각도 범위가 보입니다.</div>
+      <div id="detail" hidden>
+        <div class="row"><b id="name"></b><span id="limits"></span></div>
+        <canvas id="plot"></canvas>
+        <div class="row legend"><span>최근 6초</span><span><i></i>목표 <i></i>현재</span></div>
+        <div class="row" id="extra"></div>
+      </div>
+    </section>
+    <section class="pad low">
+      <div class="row"><h3>접촉과 자세</h3><button id="dots" class="text" aria-pressed="false">접촉점 표시</button></div>
+      <div class="metrics"><div><small>접촉점</small><b id="ncon">—</b></div><div><small>롤</small><b id="roll">—</b></div><div><small>피치</small><b id="pitch">—</b></div><div><small>경고</small><b id="warnings">—</b></div></div>
+      <details><summary>차체와 구동계</summary>
+        <table><thead><tr><th>플리퍼 °</th><th>목표</th><th>현재</th><th>차이</th></tr></thead><tbody id="flippers"></tbody></table>
+        <p class="row"><span>좌우 구동 · rad/s</span><span id="tracks"></span></p>
+        <p class="row"><span>차체 XYZ · m</span><span id="base"></span></p>
+      </details>
+      <details><summary>시뮬레이션 정보</summary>
+        <div id="engine"></div>
+        <div class="row"><span>마지막 명령 번호</span><span id="seq"></span></div>
+        <div class="row"><span>접촉 데이터</span><span id="contactsrc"></span></div>
+        <div id="pairs"></div>
+      </details>
+    </section>
+    </div>
+  </aside>
+</main>
+</body>
+</html>

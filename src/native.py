@@ -165,13 +165,13 @@ def run_native(folder, sim, bridge=None):
 
                     write_status(
                         folder / "camera.json",
-                        dict(
-                            az=viewer.cam.azimuth,
-                            el=viewer.cam.elevation,
-                            dist=viewer.cam.distance,
-                            look=viewer.cam.lookat.tolist(),
-                            course=sim.course,
-                        ),
+                        {
+                            "az": viewer.cam.azimuth,
+                            "el": viewer.cam.elevation,
+                            "dist": viewer.cam.distance,
+                            "look": viewer.cam.lookat.tolist(),
+                            "course": sim.course,
+                        },
                     )
                     last_cam = now
                 base_last = base
@@ -225,23 +225,24 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--output", type=Path)
     ap.add_argument("--terrain", action="store_true")
+    ap.add_argument("--joystick", action="store_true", help="launch the joystick dashboard")
     ap.add_argument("--viser", action="store_true", help="launch a private Viser + Zenoh station")
     ap.add_argument(
         "--headless", action="store_true", help="run MuJoCo and Viser without the native window"
     )
     ap.add_argument("--port", type=int, default=8792)
-    ap.add_argument("--open", action="store_true", help="open the local Viser URL")
+    ap.add_argument("--open", action="store_true", help="open the control page")
     args = ap.parse_args()
     (STATE / "runs").mkdir(parents=True, exist_ok=True)
     folder = args.output or Path(tempfile.mkdtemp(prefix="native-", dir=STATE / "runs"))
     folder.mkdir(exist_ok=True, parents=True)
     sim = Simulation(args.terrain)
     bridge = None
-    if args.viser or args.headless:
+    if args.joystick or args.viser or args.headless:
         from bridge import Bridge
 
         sim.reset(False)
-        bridge = Bridge(sim, folder.resolve(), args.port, args.open)
+        bridge = Bridge(sim, folder.resolve(), args.port, args.open, joystick=args.joystick)
     try:
         if args.headless:
             last = time.monotonic()

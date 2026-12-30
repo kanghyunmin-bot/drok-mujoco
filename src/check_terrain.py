@@ -11,6 +11,7 @@ import mujoco as mj
 import numpy as np
 
 import terrain
+from motors import MotorLimits
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -98,14 +99,14 @@ def geometry(m):
     }
 
 
-def render(m, out):
+def render(m, out, motors):
     from PIL import Image
 
     from simulation import Belts
 
     d = mj.MjData(m)
     mj.mj_resetDataKeyframe(m, d, 0)
-    mj.mj_step(m, d, nstep=250)
+    motors.step(d, 250)
     mj.mj_forward(m, d)
     Belts(m).paint(d)
     cam = mj.MjvCamera()
@@ -128,7 +129,7 @@ def render(m, out):
                 xyz = terrain.terrain_starts()[name]
                 mj.mj_resetDataKeyframe(m, d, 0)
                 d.qpos[:3] += xyz
-                mj.mj_step(m, d, nstep=250)
+                motors.step(d, 250)
                 mj.mj_forward(m, d)
                 Belts(m).paint(d)
                 lookat = np.array(lookat) + xyz
@@ -153,14 +154,14 @@ def lane(x):
     )
 
 
-def drive(m, out, name, speed=2.2, seconds=75):
+def drive(m, out, name, speed=2.2, seconds=75, *, motors):
     d = mj.MjData(m)
     xyz = np.array(terrain.terrain_starts()[name])
     mj.mj_resetDataKeyframe(m, d, 0)
     d.qpos[:3] += xyz
     dt = m.opt.timestep
     tick = round(0.02 / dt)
-    mj.mj_step(m, d, nstep=round(0.8 / dt))
+    motors.step(d, round(0.8 / dt))
     assert np.linalg.norm(d.qpos[:2] - xyz[:2]) < 0.001 and abs(d.qpos[2] - xyz[2] - 0.0974) < 0.001
     assert abs(d.qvel[:6]).max() < 0.001 and d.ncon >= 4
     trace = []
@@ -180,7 +181,7 @@ def drive(m, out, name, speed=2.2, seconds=75):
         turn = np.clip(turn, -1.8, 1.8)
         ctrl = np.array([speed - turn, speed + turn])
         d.ctrl[11:] += np.clip(ctrl - d.ctrl[11:], -5 * dt * tick, 5 * dt * tick)
-        mj.mj_step(m, d, nstep=tick)
+        motors.step(d, tick)
         if i % 5 == 0:
             trace.append([d.time, x, y, z, roll, pitch, yaw, d.ncon, *d.ctrl[11:]])
         for a, b in d.contact.geom:
@@ -227,13 +228,14 @@ def main():
     out = Path(tempfile.mkdtemp(prefix="terrain-", dir=ROOT / "checks"))
     print("run", out, flush=True)
     m = terrain.terrain_model()
+    motors = MotorLimits(m)
     report = geometry(m)
     print(report, flush=True)
     if args.render or args.only_render:
-        render(m, out)
+        render(m, out, motors)
     if not args.only_render:
         for name in [args.start] if args.start else terrain.terrain_starts():
-            report[name] = drive(m, out, name, args.speed, args.seconds)
+            report[name] = drive(m, out, name, args.speed, args.seconds, motors=motors)
             print(name, report[name], flush=True)
     (out / "terrain.json").write_text(json.dumps(report, indent=2))
     if args.speed == 2.2 and args.seconds >= 85:

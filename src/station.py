@@ -84,6 +84,7 @@ class Station:
         self.args = args
         self.folder = args.output
         self.state = None
+        self.send_lock = threading.Lock()
         self.seq = 0
         self.received = 0
         self.last_rx = 0.0
@@ -97,7 +98,10 @@ class Station:
         self.pub = self.session.declare_publisher(CMD)
         self.sub = self.session.declare_subscriber(STATE, self.receive)
         self.server = viser.ViserServer(
-            host="127.0.0.1", port=args.port, label="DROK  /  KUDOS", verbose=False
+            host="127.0.0.1",
+            port=0 if args.joystick else args.port,
+            label="DROK  /  KUDOS",
+            verbose=False,
         )
         self.server.gui.configure_theme(
             dark_mode=False,
@@ -111,7 +115,17 @@ class Station:
         self.scene = RobotScene(self.server, self.drag, args.terrain)
         self.course = None
         self.url = f"http://127.0.0.1:{self.server.get_port()}/"
-        self.widgets()
+        self.dashboard = None
+        if args.joystick:
+            from joystick import Joystick
+
+            self.server.gui.main_panel.minimize()
+            self.plane = None
+            self.fixed = None
+            self.dashboard = Joystick(self)
+            self.url = self.dashboard.url
+        else:
+            self.widgets()
 
         @self.server.on_client_disconnect
         async def disconnect(client):
@@ -129,14 +143,15 @@ class Station:
     def send(self, op, **fields):
         if time.monotonic() - self.last_rx > 1.5:
             return
-        self.seq += 1
-        self.pub.put(
-            json.dumps(
-                dict(op=op, seq=self.seq, sent=time.monotonic(), **fields),
-                allow_nan=False,
-                separators=(",", ":"),
-            ).encode()
-        )
+        with self.send_lock:
+            self.seq += 1
+            self.pub.put(
+                json.dumps(
+                    dict(op=op, seq=self.seq, sent=time.monotonic(), **fields),
+                    allow_nan=False,
+                    separators=(",", ":"),
+                ).encode()
+            )
 
     async def drag(self, event):
         state = self.state
@@ -149,8 +164,8 @@ class Station:
                 event.client_id,
                 np.array(event.start_position),
                 np.array(state["tcp"]),
-                self.plane.value,
-                self.fixed.value,
+                "화면" if self.dashboard else self.plane.value,
+                False if self.dashboard else self.fixed.value,
             )
             self.last_grab = event.target.name
         if not self.drawing or self.drawing[0] != event.client_id:
@@ -375,9 +390,13 @@ class Station:
                 if state["sent"] != last_seq:
                     last_seq = state["sent"]
                     with self.server.atomic():
-                        self.scene.update(state)
-                        self.scene.indicate(state, self.drawing is not None)
-                if now - self.last_widget > 0.12:
+                        telemetry = self.scene.update(state)
+                        dragging = self.drawing is not None
+                        if self.dashboard:
+                            self.dashboard.publish(state, telemetry)
+                            dragging |= self.dashboard.grabber is not None
+                        self.scene.indicate(state, dragging)
+                if not self.dashboard and now - self.last_widget > 0.12:
                     self.update_widgets(state, now)
                     self.last_widget = now
                 if now >= next_report:
@@ -386,7 +405,10 @@ class Station:
                         {
                             "url": self.url,
                             "zenoh": self.args.endpoint,
-                            "clients": len(self.server.get_clients()),
+                            "clients": len(self.dashboard.clients)
+                            if self.dashboard
+                            else len(self.server.get_clients()),
+                            "joystick": self.dashboard is not None,
                             "terrain": self.args.terrain,
                             "course": state.get("course"),
                             "pid": os.getpid(),
@@ -409,6 +431,8 @@ class Station:
             self.quitting.wait(0.012)
 
     def close(self):
+        if self.dashboard:
+            self.dashboard.close()
         self.server.stop()
         self.session.close()
 
@@ -419,6 +443,7 @@ if __name__ == "__main__":
     ap.add_argument("--port", type=int, required=True)
     ap.add_argument("--parent", type=int, required=True)
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--joystick", action="store_true")
     ap.add_argument("--open", action="store_true")
     ap.add_argument("--terrain", action="store_true")
     app = Station(ap.parse_args())

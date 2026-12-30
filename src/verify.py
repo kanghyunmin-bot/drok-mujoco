@@ -132,8 +132,73 @@ def validate():
     np.testing.assert_array_equal(d.qpos, before)
     sim.reset()
     np.testing.assert_allclose(sim.d.qpos, m.key_qpos[0], atol=1e-9)
+    out["motors"] = validate_motors(sim)
     out["control"] = validate_ik(sim)
     return out
+
+
+def validate_motors(sim):
+    """Probe actual actuator forces, including gearing, drive/brake and reset."""
+    from motors import inventory
+
+    m, d = sim.m, sim.d
+    model = inventory()["motors"]
+    assert len({a["id"] for a in model}) == len(model) == 16
+    assert [a["model"] for a in model] == (
+        ["X6-40"] * 4 + ["X4-36"] * 2 + ["X4-3"] + ["X6-40"] * 4 + ["X4-3"] + ["X8-20"] * 4
+    )
+    np.testing.assert_allclose(m.body_mass.sum(), 31.76294329, atol=1e-7, rtol=0)
+    peak = np.array([40, 80, 40, 34, 34, 3, 76, 76, 76, 76, 60, 38, 38])
+    for filename in ("darm.urdf", "drok.urdf"):
+        root = ET.parse(ROOT / "models" / filename)
+        for index, j in enumerate(sim.jids[:6] if filename == "darm.urdf" else sim.jids):
+            lim = root.find(f"joint[@name='{m.joint(j).name}']/limit")
+            assert float(lim.get("effort")) == peak[index]
+    for sign in (1, -1):
+        sim.reset(False)
+        d.ctrl[:] = sim.ranges[:, int(sign > 0)]
+        # Counter-rotating shafts demand more than 38 N·m from each track servo.
+        d.qvel[sim.velocities[-2:]] = -4 * sign
+        sim.prepare()
+        np.testing.assert_allclose(d.actuator_force, sign * peak, atol=1e-7)
+        np.testing.assert_allclose(d.qfrc_actuator[sim.velocities], sign * peak, atol=1e-7)
+        telemetry = sim.motors.sample(d)
+        shafts = [40] * 4 + [34, 34, 3] + [40] * 4 + [60 * 0.00765 / 0.85] + [20] * 4
+        np.testing.assert_allclose(telemetry["torque_nm"], sign * np.array(shafts), atol=1e-6)
+        np.testing.assert_allclose(telemetry["speed_rpm"][-4:], -sign * 4 * 30 / np.pi, atol=5e-5)
+        # Rated, power-limited, overspeed and braking regimes on the same plant.
+        sim.reset(False)
+        d.qvel[sim.velocities] = (
+            sign
+            * np.array([90, 90, 109, 83, 111, 200, 45, 54.5, 45, 54.5, 200 * 0.00765, 190, 220])
+            * np.pi
+            / 30
+        )
+        sim.prepare()
+        upper = sign * m.actuator_forcerange[:, int(sign > 0)]
+        np.testing.assert_allclose(
+            upper,
+            [18, 36, 0, 10.5, 0, 30 * 30 / (200 * np.pi), 34.2, 0, 34.2, 0, 60, 19, 0],
+            atol=1e-7,
+        )
+        assert np.all(-sign * m.actuator_forcerange[:, int(sign < 0)] > 0)
+        assert np.all(
+            np.abs(d.actuator_force * d.qvel[sim.velocities])
+            <= [170, 340, 170, 100, 100, 30, 161.5, 161.5, 161.5, 161.5, 25.5, 380, 380]
+        )
+        # One production integration step at half-way between rated and free speed.
+        sim.reset(False)
+        d.qvel[sim.velocities[0]] = sign * 99.5 * np.pi / 30
+        d.ctrl[0] = sim.target[0] = sign * 2.4
+        sim.advance(sim.dt)
+        np.testing.assert_allclose(d.actuator_force[0], sign * 9.0, atol=1e-7)
+        sim.reset(False)
+        np.testing.assert_allclose(m.actuator_forcerange, np.column_stack((-peak, peak)))
+    return {
+        "motor_count": len(model),
+        "axis_peak_Nm_or_N": peak.tolist(),
+        "mass_kg": m.body_mass.sum(),
+    }
 
 
 def validate_ik(sim):
