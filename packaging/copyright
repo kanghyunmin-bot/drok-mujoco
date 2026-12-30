@@ -1,0 +1,11 @@
+DRoK MuJoCo
+https://github.com/kanghyunmin-bot/drok-mujoco
+
+The robot model is derived from the DRoK chassis and DARM arm.
+The simulator uses a generated terrain and simplified contact geometry.
+No additional license for the code or model assets is granted here.
+For permission to reuse or redistribute them, contact the respective
+rights holders through the project.
+
+Python dependencies are downloaded separately on first use. Each is
+distributed under its own license. See the installed package metadata.

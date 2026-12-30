@@ -1,0 +1,25 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=DRoK MuJoCo
+GenericName=Tracked robot simulator
+GenericName[ko]=궤도 로봇 시뮬레이터
+Comment=Open MuJoCo and the local gripper and driving controls
+Comment[ko]=험지 시뮬레이션과 그리퍼·주행 조종 화면 열기
+Exec=drok-mujoco field --desktop
+Icon=drok-mujoco
+Terminal=true
+Categories=Science;Robotics;
+Keywords=MuJoCo;DRoK;Viser;Zenoh;robot;simulator;
+Keywords[ko]=드록;무조코;로봇;시뮬레이션;그리퍼;
+Actions=Flat;Demo;
+
+[Desktop Action Flat]
+Name=Flat floor controls
+Name[ko]=평지 조종
+Exec=drok-mujoco control --desktop
+
+[Desktop Action Demo]
+Name=Arm demonstration
+Name[ko]=로봇팔 시연
+Exec=drok-mujoco demo --desktop

@@ -1,0 +1,110 @@
+#!/usr/bin/python3 -I
+"""Run the packaged simulator using wheels installed for this user and Python ABI."""
+
+import argparse
+import fcntl
+import hashlib
+import os
+from pathlib import Path
+import subprocess
+import sys
+import sysconfig
+
+APP = Path(__file__).resolve().parents[1] / "share" / "drok-mujoco"
+LOCK = APP / "requirements.lock"
+VERSION = (APP / "VERSION").read_text().strip()
+
+
+def user_dir(variable, fallback):
+    base = Path(os.environ.get(variable, ""))
+    if not base.is_absolute():
+        base = Path.home() / fallback
+    target = base / "drok-mujoco"
+    target.mkdir(mode=0o700, parents=True, exist_ok=True)
+    return target
+
+
+def environment():
+    base = user_dir("XDG_DATA_HOME", ".local/share") / "venvs"
+    base.mkdir(exist_ok=True)
+    abi = sysconfig.get_config_var("SOABI")
+    key = abi + "-" + hashlib.sha256(LOCK.read_bytes()).hexdigest()[:16]
+    folder = base / key
+    py = folder / "bin" / "python"
+    marker = folder / ".complete"
+    # Keep the venv in its final location. Entry-point shebangs use absolute paths.
+    with (base / (key + ".lock")).open("a") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        if marker.is_file() and os.access(py, os.X_OK):
+            return py
+        if marker.is_file():
+            marker.unlink()
+        print("DRoK · Python 패키지 설치 중 | Installing verified wheels for this user", flush=True)
+        subprocess.run([sys.executable, "-I", "-m", "venv", folder], check=True)
+        pip = [py, "-I", "-m", "pip", "--isolated", "--disable-pip-version-check"]
+        subprocess.run(
+            [*pip, "install", "--require-hashes", "--only-binary=:all:", "-r", LOCK],
+            check=True,
+        )
+        subprocess.run([*pip, "check"], check=True)
+        marker.touch()
+    return py
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="DRoK · MuJoCo + Viser for Ubuntu",
+        epilog=f"Guide: https://github.com/kanghyunmin-bot/drok-mujoco/tree/v{VERSION}#readme",
+    )
+    parser.add_argument("--version", action="version", version="DRoK MuJoCo " + VERSION)
+    parser.add_argument("mode", nargs="?", default="field",
+                        choices=["field", "control", "demo", "terrain", "check", "setup"],
+                        help="field/control: terrain/flat with Viser, demo/terrain: native viewer, "
+                             "check: four courses without a display, setup: install dependencies")
+    parser.add_argument("--no-browser", action="store_true", help="Do not open the control URL")
+    parser.add_argument("--port", type=int, help="Set a local Viser port")
+    parser.add_argument("--output", type=Path, help="Session output directory for the viewer")
+    parser.add_argument("--desktop", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    controls = args.mode in {"field", "control"}
+    if args.port is not None and (not controls or not 1024 <= args.port <= 65535):
+        parser.error("--port requires field/control and a port between 1024 and 65535")
+    if args.mode in {"check", "setup"} and args.output is not None:
+        parser.error("--output applies to viewer sessions")
+    if os.geteuid() == 0:
+        parser.error("Run drok-mujoco as your desktop user, without sudo.")
+    if args.mode not in {"check", "setup"} and not os.getenv("DISPLAY"):
+        parser.error("Open a desktop terminal with X11 or XWayland, or run drok-mujoco check.")
+    for name in ("PYTHONHOME", "PYTHONPATH", "VIRTUAL_ENV", "PYTHONOPTIMIZE"):
+        os.environ.pop(name, None)
+    os.environ.update(PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1", MUJOCO_GL="glfw")
+    state = user_dir("XDG_STATE_HOME", ".local/state")
+    os.environ["DROK_STATE_DIR"] = str(state)
+    py = environment()
+    if args.mode == "setup":
+        print(py)
+        return
+    params = []
+    if args.mode in {"field", "terrain"}:
+        params.append("--terrain")
+    if controls:
+        port = args.port or (8801 if args.mode == "field" else 8792)
+        params.extend(["--viser", "--port", str(port)])
+        if not args.no_browser:
+            params.append("--open")
+    if args.output:
+        params.extend(["--output", str(args.output.resolve())])
+    script = "check_field.py" if args.mode == "check" else "native.py"
+    os.chdir(state)
+    os.execv(py, [str(py), "-u", str(APP / "src" / script), *params])
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, subprocess.CalledProcessError) as exc:
+        print(f"DRoK: {exc}\n연결과 디스크 공간을 확인한 후 drok-mujoco setup을 다시 실행하세요.",
+              file=sys.stderr)
+        if "--desktop" in sys.argv and sys.stdin.isatty():
+            input("Enter 키를 눌러 닫기 ")
+        raise SystemExit(1)

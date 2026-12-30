@@ -1,0 +1,427 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco>
+  <asset>
+    <hfield name="ridge" file="ridge.bin" size="10.0 7.0 5.221647905150 .68" />
+    <material name="ground" rgba="1 1 1 1" specular=".048" shininess=".17" texture="scree" texrepeat="1 1" texuniform="false" />
+    <texture type="skybox" builtin="gradient" rgb1=".29 .48 .69" rgb2=".87 .89 .84" width="512" height="2048" />
+    <texture name="scree" type="2d" file="scree.png" />
+    <texture name="granite" type="2d" file="granite.png" />
+    <material name="granite" texture="granite" texrepeat="1 1" rgba=".72 .70 .69 1" specular=".08" shininess=".16" />
+    <mesh name="granite0" file="granite0.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="granite1" file="granite1.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="granite2" file="granite2.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="granite3" file="granite3.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="granite4" file="granite4.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="granite5" file="granite5.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="granite6" file="granite6.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="granite7" file="granite7.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="scree0" file="scree0.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="scree1" file="scree1.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="scree2" file="scree2.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="gravel0" file="gravel0.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="gravel1" file="gravel1.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="gravel2" file="gravel2.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="gravel3" file="gravel3.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="aggregate0" file="aggregate0.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="aggregate1" file="aggregate1.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="aggregate2" file="aggregate2.msh" inertia="shell" maxhullvert="36" />
+    <texture name="bark" type="2d" file="bark.png" />
+    <material name="bark" texture="bark" texrepeat="1.4 .65" texuniform="true" specular=".025" shininess=".09" />
+    <texture name="needle" type="2d" file="needle.png" />
+    <material name="needle" texture="needle" texrepeat="1 1" texuniform="true" specular=".025" shininess=".09" />
+    <texture name="slab" type="2d" file="slab.png" />
+    <material name="slab" texture="slab" texrepeat="1 1" texuniform="true" specular=".025" shininess=".09" />
+    <mesh name="canopy0" file="canopy0.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="canopy1" file="canopy1.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="canopy2" file="canopy2.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="canopy3" file="canopy3.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="tufts0" file="tufts0.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="tufts1" file="tufts1.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="tufts2" file="tufts2.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="tufts3" file="tufts3.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="ridge0" file="ridge0.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="ridge1" file="ridge1.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="ridge2" file="ridge2.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="treeline0" file="treeline0.msh" inertia="shell" maxhullvert="36" />
+    <mesh name="treeline1" file="treeline1.msh" inertia="shell" maxhullvert="36" />
+  </asset>
+  <worldbody>
+    <geom name="floor" type="hfield" hfield="ridge" pos="6.0 0 -1.566321538726" material="ground" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <light name="key" type="directional" pos="5.5 -.7 4.6" dir="-.43 .45 -.89" diffuse=".75 .68 .57" specular=".42 .37 .31" castshadow="true" />
+    <light name="sky" type="directional" pos="0 1 2" dir=".3 -.52 -.91" diffuse=".24 .29 .36" specular=".05 .07 .09" castshadow="false" />
+    <geom name="rock0" type="mesh" mesh="granite3" group="2" material="granite" pos="-0.7 1.22 -0.111256" euler="0 0 5.42352" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock1" type="mesh" mesh="granite5" group="2" material="granite" pos="0.16 1.63 -0.0432405" euler="0 0 1.94852" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock2" type="mesh" mesh="granite1" group="2" material="granite" pos="0.82 1.06 -0.120372" euler="0 0 1.57674" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock3" type="mesh" mesh="granite2" group="2" material="granite" pos="1.41 0.85 -0.0119233" euler="0 0 4.17058" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock4" type="mesh" mesh="granite1" group="2" material="granite" pos="1.95 0.93 0.0535242" euler="0 0 4.88167" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock5" type="mesh" mesh="granite4" group="2" material="granite" pos="2.72 1.33 0.119544" euler="0 0 2.42516" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock6" type="mesh" mesh="granite1" group="2" material="granite" pos="3.18 1.04 -0.00233313" euler="0 0 2.31936" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock7" type="mesh" mesh="granite3" group="2" material="granite" pos="3.88 1.4 0.094849" euler="0 0 5.05407" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock8" type="mesh" mesh="granite2" group="2" material="granite" pos="0.25 -1.47 0.0403825" euler="0 0 4.61631" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock9" type="mesh" mesh="granite4" group="2" material="granite" pos="0.72 -1.2 -0.021541" euler="0 0 1.29145" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock10" type="mesh" mesh="granite1" group="2" material="granite" pos="1.6 -0.92 0.0333015" euler="0 0 4.42478" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock11" type="mesh" mesh="granite1" group="2" material="granite" pos="2.94 -0.76 0.0502101" euler="0 0 6.09863" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock12" type="mesh" mesh="granite3" group="2" material="granite" pos="3.31 -0.98 -0.00934845" euler="0 0 1.82142" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock13" type="mesh" mesh="granite0" group="2" material="granite" pos="5.12 0.57 0.0453888" euler="0 0 4.51969" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock14" type="mesh" mesh="granite2" group="2" material="granite" pos="5.41 0.83 0.00627079" euler="0 0 5.8781" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock15" type="mesh" mesh="granite1" group="2" material="granite" pos="6.91 0.46 0.06316" euler="0 0 3.76364" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock16" type="mesh" mesh="granite1" group="2" material="granite" pos="7.62 -0.63 0.113402" euler="0 0 0.346523" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock17" type="mesh" mesh="granite2" group="2" material="granite" pos="7.81 0.51 0.0444334" euler="0 0 4.65029" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock18" type="mesh" mesh="granite2" group="2" material="granite" pos="8.6 0.625 0.0363759" euler="0 0 1.61245" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock19" type="mesh" mesh="granite1" group="2" material="granite" pos="9.27 0.29 0.0914927" euler="0 0 0.682662" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock20" type="mesh" mesh="granite3" group="2" material="granite" pos="10.05 0.84 0.0891843" euler="0 0 0.078415" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock21" type="mesh" mesh="granite2" group="2" material="granite" pos="10.85 0.91 0.138482" euler="0 0 2.6467" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock22" type="mesh" mesh="granite4" group="2" material="granite" pos="12.64 1.28 0.15429" euler="0 0 4.10497" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock23" type="mesh" mesh="granite3" group="2" material="granite" pos="13.65 -1.34 0.122406" euler="0 0 1.81438" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock24" type="mesh" mesh="granite1" group="2" material="granite" pos="8.54242 1.68278 0.137671" euler="0 0 5.88022" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock25" type="mesh" mesh="granite5" group="2" material="granite" pos="12.2748 -2.77919 -0.653399" euler="0 0 0.484103" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock26" type="mesh" mesh="granite3" group="2" material="granite" pos="4.60082 -2.19652 0.150608" euler="0 0 4.8547" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock27" type="mesh" mesh="granite2" group="2" material="granite" pos="8.1756 -3.70001 -0.122329" euler="0 0 0.559703" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock28" type="mesh" mesh="granite5" group="2" material="granite" pos="7.2921 -3.68924 -0.00460521" euler="0 0 0.636668" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock29" type="mesh" mesh="granite6" group="2" material="granite" pos="5.68954 -4.15634 -0.817323" euler="0 0 3.72899" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock30" type="mesh" mesh="granite3" group="2" material="granite" pos="8.92512 1.68261 0.258953" euler="0 0 3.68424" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock31" type="mesh" mesh="granite5" group="2" material="granite" pos="11.7643 -3.22192 -0.771937" euler="0 0 2.39041" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock32" type="mesh" mesh="granite4" group="2" material="granite" pos="4.2626 2.41437 1.05852" euler="0 0 4.293" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock33" type="mesh" mesh="granite4" group="2" material="granite" pos="14.2032 -3.43702 -0.236063" euler="0 0 5.99268" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock34" type="mesh" mesh="granite2" group="2" material="granite" pos="8.16173 1.80021 0.14056" euler="0 0 1.19608" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock35" type="mesh" mesh="granite7" group="2" material="granite" pos="12.4767 -2.70486 -0.736839" euler="0 0 5.50227" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock36" type="mesh" mesh="granite3" group="2" material="granite" pos="14.4674 1.24161 0.870157" euler="0 0 3.70106" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock37" type="mesh" mesh="granite2" group="2" material="granite" pos="-1.30813 2.49794 1.01336" euler="0 0 3.82903" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock38" type="mesh" mesh="granite4" group="2" material="granite" pos="9.71331 -3.93429 -0.329891" euler="0 0 3.72861" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock39" type="mesh" mesh="granite4" group="2" material="granite" pos="5.03354 -3.82667 -0.828613" euler="0 0 3.95265" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock40" type="mesh" mesh="granite6" group="2" material="granite" pos="12.5461 -2.53093 -0.595823" euler="0 0 3.62817" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock41" type="mesh" mesh="granite5" group="2" material="granite" pos="-2.23713 2.30155 0.62475" euler="0 0 0.735606" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock42" type="mesh" mesh="granite3" group="2" material="granite" pos="14.6106 -3.25904 0.358556" euler="0 0 6.2057" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock43" type="mesh" mesh="granite3" group="2" material="granite" pos="6.6624 -3.66012 -0.267046" euler="0 0 2.67904" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock44" type="mesh" mesh="granite3" group="2" material="granite" pos="14.204 1.77214 1.08317" euler="0 0 1.75147" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock45" type="mesh" mesh="granite2" group="2" material="granite" pos="9.07924 -4.43122 -0.630205" euler="0 0 1.79359" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock46" type="mesh" mesh="granite6" group="2" material="granite" pos="10.9368 -2.87831 -0.324084" euler="0 0 1.70348" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock47" type="mesh" mesh="granite6" group="2" material="granite" pos="2.38102 -3.07265 -0.306976" euler="0 0 1.81121" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock48" type="mesh" mesh="granite4" group="2" material="granite" pos="-1.60061 -3.31016 -0.703599" euler="0 0 5.32249" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock49" type="mesh" mesh="granite1" group="2" material="granite" pos="9.94276 2.31124 0.643891" euler="0 0 5.62236" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock50" type="mesh" mesh="granite3" group="2" material="granite" pos="8.71741 -3.78753 -0.314121" euler="0 0 0.553288" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock51" type="mesh" mesh="granite3" group="2" material="granite" pos="10.2294 2.40623 0.820016" euler="0 0 0.258787" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock52" type="mesh" mesh="granite1" group="2" material="granite" pos="9.09795 2.08301 0.61639" euler="0 0 6.06494" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock53" type="mesh" mesh="granite5" group="2" material="granite" pos="-2.57473 -2.95045 -0.279759" euler="0 0 3.27069" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock54" type="mesh" mesh="granite4" group="2" material="granite" pos="7.98705 -5.25822 -1.21542" euler="0 0 5.80181" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock55" type="mesh" mesh="granite4" group="2" material="granite" pos="12.8228 5.86778 1.76139" euler="0 0 4.76392" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock56" type="mesh" mesh="granite4" group="2" material="granite" pos="12.0737 5.84653 1.69022" euler="0 0 5.84988" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock57" type="mesh" mesh="granite4" group="2" material="granite" pos="4.27973 5.86042 1.68459" euler="0 0 4.3287" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock58" type="mesh" mesh="granite4" group="2" material="granite" pos="10.3844 5.83604 1.68714" euler="0 0 4.02508" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock59" type="mesh" mesh="granite5" group="2" material="granite" pos="6.38044 5.84668 1.56335" euler="0 0 1.30557" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock60" type="mesh" mesh="granite3" group="2" material="granite" pos="4.11131 5.62355 1.41032" euler="0 0 4.89776" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock61" type="mesh" mesh="granite4" group="2" material="granite" pos="6.48103 5.87826 1.64754" euler="0 0 1.78793" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock62" type="mesh" mesh="granite4" group="2" material="granite" pos="2.37157 5.68928 1.44539" euler="0 0 3.62887" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock63" type="mesh" mesh="granite2" group="2" material="granite" pos="2.22208 5.76966 1.60973" euler="0 0 5.77078" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock64" type="mesh" mesh="granite2" group="2" material="granite" pos="6.5244 5.58485 1.40523" euler="0 0 2.30719" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock65" type="mesh" mesh="granite2" group="2" material="granite" pos="1.77243 5.74447 1.60297" euler="0 0 1.71957" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock66" type="mesh" mesh="granite4" group="2" material="granite" pos="-0.985001 5.80429 1.60916" euler="0 0 2.68978" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock67" type="mesh" mesh="granite4" group="2" material="granite" pos="3.05978 5.87905 1.71704" euler="0 0 4.38804" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock68" type="mesh" mesh="granite5" group="2" material="granite" pos="12.2071 5.72548 1.43838" euler="0 0 5.15396" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock69" type="mesh" mesh="granite4" group="2" material="granite" pos="-1.60175 5.64224 1.36747" euler="0 0 3.76255" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock70" type="mesh" mesh="granite4" group="2" material="granite" pos="9.28235 5.84141 1.56421" euler="0 0 5.29805" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock71" type="mesh" mesh="granite5" group="2" material="granite" pos="5.85611 5.85291 1.75835" euler="0 0 1.50931" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock72" type="mesh" mesh="granite3" group="2" material="granite" pos="6.8165 5.58765 1.35495" euler="0 0 2.47167" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock73" type="mesh" mesh="granite4" group="2" material="granite" pos="13.3604 5.60811 1.37278" euler="0 0 5.23327" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock74" type="mesh" mesh="granite4" group="2" material="granite" pos="2.5507 5.67243 1.42781" euler="0 0 4.60067" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock75" type="mesh" mesh="granite3" group="2" material="granite" pos="7.27217 5.8747 1.56314" euler="0 0 5.73825" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock76" type="mesh" mesh="granite3" group="2" material="granite" pos="2.33486 5.71452 1.51245" euler="0 0 3.96412" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock77" type="mesh" mesh="granite3" group="2" material="granite" pos="2.09289 5.8359 1.6845" euler="0 0 2.11817" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock78" type="mesh" mesh="granite2" group="2" material="granite" pos="5.84203 5.77891 1.78099" euler="0 0 0.82307" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock79" type="mesh" mesh="granite4" group="2" material="granite" pos="14.2808 5.88763 1.89424" euler="0 0 0.12166" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock80" type="mesh" mesh="granite2" group="2" material="granite" pos="1.69723 5.89986 1.83708" euler="0 0 4.23642" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock81" type="mesh" mesh="granite4" group="2" material="granite" pos="15.1 3.01 1.62647" euler="0 0 3.32262" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock82" type="mesh" mesh="granite5" group="2" material="granite" pos="15.49 3.52 1.88522" euler="0 0 0.859855" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock83" type="mesh" mesh="granite4" group="2" material="granite" pos="15.54 4.05 1.86812" euler="0 0 2.50595" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock84" type="mesh" mesh="granite5" group="2" material="granite" pos="15.78 4.78 2.12609" euler="0 0 5.94206" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock85" type="mesh" mesh="granite4" group="2" material="granite" pos="15.02 5.39 1.45172" euler="0 0 2.72496" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock86" type="mesh" mesh="granite5" group="2" material="granite" pos="15.83 5.36 2.01582" euler="0 0 1.30358" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="rock87" type="mesh" mesh="granite6" group="2" material="granite" pos="15.78 3.16 2.08266" euler="0 0 3.36711" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="scree0" mesh="scree0" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.29 0.27 0.22 1" />
+    <geom name="scree1" mesh="scree1" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.53 0.49 0.42 1" />
+    <geom name="scree2" mesh="scree2" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.42 0.38 0.32 1" />
+    <geom name="step_1" group="2" type="box" size="0.145 0.86 0.0375" pos="-1.375 4.3 1.4175" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="slab" />
+    <geom name="edge_0_-1" group="2" type="box" size="0.136 0.044 0.001" pos="-1.375 3.512 1.4557" rgba=".87 .59 .13 1" contype="0" conaffinity="0" />
+    <geom name="edge_0_1" group="2" type="box" size="0.136 0.044 0.001" pos="-1.375 5.088 1.4557" rgba=".87 .59 .13 1" contype="0" conaffinity="0" />
+    <geom name="step_2" group="2" type="box" size="0.145 0.86 0.0675" pos="-1.085 4.3 1.4475" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="slab" />
+    <geom name="edge_1_-1" group="2" type="box" size="0.136 0.044 0.001" pos="-1.085 3.512 1.5157" rgba=".87 .59 .13 1" contype="0" conaffinity="0" />
+    <geom name="edge_1_1" group="2" type="box" size="0.136 0.044 0.001" pos="-1.085 5.088 1.5157" rgba=".87 .59 .13 1" contype="0" conaffinity="0" />
+    <geom name="step_3" group="2" type="box" size="0.145 0.86 0.1025" pos="-0.795 4.3 1.4825" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="slab" />
+    <geom name="edge_2_-1" group="2" type="box" size="0.136 0.044 0.001" pos="-0.795 3.512 1.5857" rgba=".87 .59 .13 1" contype="0" conaffinity="0" />
+    <geom name="edge_2_1" group="2" type="box" size="0.136 0.044 0.001" pos="-0.795 5.088 1.5857" rgba=".87 .59 .13 1" contype="0" conaffinity="0" />
+    <geom name="step_4" group="2" type="box" size="0.46 0.86 0.14" pos="-0.19 4.3 1.52" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="slab" />
+    <geom name="edge_3_-1" group="2" type="box" size="0.451 0.044 0.001" pos="-0.19 3.512 1.6607" rgba=".87 .59 .13 1" contype="0" conaffinity="0" />
+    <geom name="edge_3_1" group="2" type="box" size="0.451 0.044 0.001" pos="-0.19 5.088 1.6607" rgba=".87 .59 .13 1" contype="0" conaffinity="0" />
+    <geom name="step_5" group="2" type="box" size="0.145 0.86 0.1025" pos="0.415 4.3 1.4825" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="slab" />
+    <geom name="edge_4_-1" group="2" type="box" size="0.136 0.044 0.001" pos="0.415 3.512 1.5857" rgba=".87 .59 .13 1" contype="0" conaffinity="0" />
+    <geom name="edge_4_1" group="2" type="box" size="0.136 0.044 0.001" pos="0.415 5.088 1.5857" rgba=".87 .59 .13 1" contype="0" conaffinity="0" />
+    <geom name="step_6" group="2" type="box" size="0.145 0.86 0.0675" pos="0.705 4.3 1.4475" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="slab" />
+    <geom name="edge_5_-1" group="2" type="box" size="0.136 0.044 0.001" pos="0.705 3.512 1.5157" rgba=".87 .59 .13 1" contype="0" conaffinity="0" />
+    <geom name="edge_5_1" group="2" type="box" size="0.136 0.044 0.001" pos="0.705 5.088 1.5157" rgba=".87 .59 .13 1" contype="0" conaffinity="0" />
+    <geom name="step_7" group="2" type="box" size="0.145 0.86 0.0375" pos="0.995 4.3 1.4175" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="slab" />
+    <geom name="edge_6_-1" group="2" type="box" size="0.136 0.044 0.001" pos="0.995 3.512 1.4557" rgba=".87 .59 .13 1" contype="0" conaffinity="0" />
+    <geom name="edge_6_1" group="2" type="box" size="0.136 0.044 0.001" pos="0.995 5.088 1.4557" rgba=".87 .59 .13 1" contype="0" conaffinity="0" />
+    <geom name="fixed_stone_0" group="2" type="mesh" mesh="gravel2" pos="11.2679 3.57683 1.39855" euler="0 0 2.94711" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_1" group="2" type="mesh" mesh="gravel0" pos="13.2257 3.94122 1.4071" euler="0 0 1.8669" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_2" group="2" type="mesh" mesh="gravel2" pos="12.5056 5.02617 1.404" euler="0 0 4.94037" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_3" group="2" type="mesh" mesh="gravel1" pos="11.7597 3.97282 1.38208" euler="0 0 5.03615" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_4" group="2" type="mesh" mesh="gravel1" pos="11.7735 4.31579 1.38747" euler="0 0 4.05799" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_5" group="2" type="mesh" mesh="gravel0" pos="11.8101 4.43327 1.39468" euler="0 0 2.75516" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_6" group="2" type="mesh" mesh="gravel2" pos="11.0954 3.90234 1.38972" euler="0 0 1.4359" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_7" group="2" type="mesh" mesh="gravel2" pos="11.0102 3.5775 1.39151" euler="0 0 5.89564" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_8" group="2" type="mesh" mesh="gravel1" pos="13.2223 4.40607 1.38346" euler="0 0 0.0393544" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_9" group="2" type="mesh" mesh="gravel1" pos="12.2707 3.74469 1.41048" euler="0 0 3.47647" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_10" group="2" type="mesh" mesh="gravel1" pos="11.5625 4.05341 1.39045" euler="0 0 5.03155" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_11" group="2" type="mesh" mesh="gravel0" pos="10.9255 4.5354 1.39575" euler="0 0 5.85037" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_12" group="2" type="mesh" mesh="gravel2" pos="13.3815 3.89074 1.4042" euler="0 0 5.55717" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_13" group="2" type="mesh" mesh="gravel1" pos="13.5494 3.85116 1.39767" euler="0 0 2.63089" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_14" group="2" type="mesh" mesh="gravel2" pos="12.8289 4.80869 1.38508" euler="0 0 0.66279" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_15" group="2" type="mesh" mesh="gravel0" pos="13.1892 4.15212 1.39794" euler="0 0 3.55636" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_17" group="2" type="mesh" mesh="gravel2" pos="13.4974 3.5385 1.38244" euler="0 0 3.80659" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_18" group="2" type="mesh" mesh="gravel3" pos="12.7612 3.58583 1.40132" euler="0 0 4.07318" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_19" group="2" type="mesh" mesh="gravel0" pos="11.7224 4.08724 1.38828" euler="0 0 3.02626" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_20" group="2" type="mesh" mesh="gravel1" pos="11.1206 3.62812 1.39298" euler="0 0 5.82967" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_21" group="2" type="mesh" mesh="gravel3" pos="12.2177 4.95765 1.41843" euler="0 0 0.638945" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_22" group="2" type="mesh" mesh="gravel3" pos="10.978 3.70986 1.39453" euler="0 0 0.0831799" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_23" group="2" type="mesh" mesh="gravel0" pos="13.6813 3.98355 1.39244" euler="0 0 3.46101" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_24" group="2" type="mesh" mesh="gravel3" pos="12.0799 3.89136 1.4034" euler="0 0 5.49916" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_25" group="2" type="mesh" mesh="gravel1" pos="11.5052 4.46303 1.3843" euler="0 0 3.47007" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_26" group="2" type="mesh" mesh="gravel2" pos="12.0932 5.12436 1.40279" euler="0 0 5.5151" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_27" group="2" type="mesh" mesh="gravel0" pos="13.5333 4.04714 1.39723" euler="0 0 3.01877" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_28" group="2" type="mesh" mesh="gravel1" pos="12.5993 3.93329 1.38337" euler="0 0 5.11825" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_30" group="2" type="mesh" mesh="gravel1" pos="13.7593 3.82316 1.3991" euler="0 0 3.59077" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_31" group="2" type="mesh" mesh="gravel1" pos="11.7434 4.13886 1.3823" euler="0 0 3.32807" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_32" group="2" type="mesh" mesh="gravel0" pos="13.0217 4.38868 1.39268" euler="0 0 5.61536" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_33" group="2" type="mesh" mesh="gravel1" pos="12.2885 3.88378 1.40473" euler="0 0 1.20765" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_34" group="2" type="mesh" mesh="gravel2" pos="13.6398 5.12493 1.42646" euler="0 0 1.12146" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_35" group="2" type="mesh" mesh="gravel3" pos="11.397 3.66218 1.40509" euler="0 0 1.27037" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_36" group="2" type="mesh" mesh="gravel1" pos="10.5917 3.60397 1.39354" euler="0 0 5.50311" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_37" group="2" type="mesh" mesh="gravel1" pos="11.7511 3.61001 1.40504" euler="0 0 5.63268" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_38" group="2" type="mesh" mesh="gravel2" pos="10.6471 5.12558 1.38773" euler="0 0 4.47736" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_39" group="2" type="mesh" mesh="gravel0" pos="13.4825 4.29117 1.39213" euler="0 0 1.58421" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_40" group="2" type="mesh" mesh="gravel3" pos="12.169 4.81789 1.3818" euler="0 0 5.25138" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_42" group="2" type="mesh" mesh="gravel2" pos="13.033 3.71408 1.3802" euler="0 0 0.664753" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_43" group="2" type="mesh" mesh="gravel0" pos="10.6032 4.43989 1.3927" euler="0 0 2.46836" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_44" group="2" type="mesh" mesh="gravel1" pos="12.3066 4.67754 1.37827" euler="0 0 0.0605171" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_45" group="2" type="mesh" mesh="gravel0" pos="13.314 4.64958 1.38256" euler="0 0 3.06914" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_46" group="2" type="mesh" mesh="gravel0" pos="11.1787 4.44897 1.39264" euler="0 0 1.51383" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_47" group="2" type="mesh" mesh="gravel0" pos="10.6665 4.64784 1.39421" euler="0 0 2.84992" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_48" group="2" type="mesh" mesh="gravel0" pos="12.2845 4.542 1.38663" euler="0 0 1.65236" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_49" group="2" type="mesh" mesh="gravel0" pos="13.6228 4.40097 1.38785" euler="0 0 2.04138" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_50" group="2" type="mesh" mesh="gravel1" pos="13.2942 4.41258 1.38627" euler="0 0 2.87568" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_52" group="2" type="mesh" mesh="gravel1" pos="11.4328 4.0339 1.38688" euler="0 0 0.90228" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_54" group="2" type="mesh" mesh="gravel1" pos="12.0373 4.46172 1.39633" euler="0 0 2.29266" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_55" group="2" type="mesh" mesh="gravel1" pos="13.1913 4.31341 1.38735" euler="0 0 3.1959" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_56" group="2" type="mesh" mesh="gravel0" pos="13.7259 4.59828 1.39257" euler="0 0 3.49497" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_57" group="2" type="mesh" mesh="gravel0" pos="10.7339 4.60886 1.39448" euler="0 0 5.90142" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_58" group="2" type="mesh" mesh="gravel2" pos="10.887 4.72784 1.39496" euler="0 0 4.9606" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_60" group="2" type="mesh" mesh="gravel2" pos="12.4418 3.4824 1.39996" euler="0 0 0.599644" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_61" group="2" type="mesh" mesh="gravel1" pos="10.585 3.84734 1.39732" euler="0 0 3.98609" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_64" group="2" type="mesh" mesh="gravel1" pos="10.8071 4.95118 1.40273" euler="0 0 0.520174" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_65" group="2" type="mesh" mesh="gravel0" pos="12.3086 4.45139 1.38776" euler="0 0 1.10892" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_66" group="2" type="mesh" mesh="gravel1" pos="11.5713 5.05526 1.3995" euler="0 0 4.54465" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_68" group="2" type="mesh" mesh="gravel0" pos="11.5913 4.18853 1.39381" euler="0 0 0.782663" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_69" group="2" type="mesh" mesh="gravel0" pos="13.4061 4.08006 1.39378" euler="0 0 1.66575" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_70" group="2" type="mesh" mesh="gravel1" pos="13.4457 4.84251 1.37531" euler="0 0 0.784733" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_73" group="2" type="mesh" mesh="gravel0" pos="12.4133 4.67244 1.38813" euler="0 0 2.70022" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_74" group="2" type="mesh" mesh="gravel0" pos="11.9039 4.30788 1.39785" euler="0 0 2.98827" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_75" group="2" type="mesh" mesh="gravel0" pos="11.5511 4.1546 1.39536" euler="0 0 1.82005" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_76" group="2" type="mesh" mesh="gravel1" pos="12.897 4.05371 1.39691" euler="0 0 5.56449" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_77" group="2" type="mesh" mesh="gravel1" pos="13.0746 3.90732 1.40444" euler="0 0 4.62543" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_78" group="2" type="mesh" mesh="gravel0" pos="13.0407 4.31584 1.39512" euler="0 0 6.24363" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_79" group="2" type="mesh" mesh="gravel0" pos="10.7178 4.36515 1.3943" euler="0 0 4.49735" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_80" group="2" type="mesh" mesh="gravel0" pos="10.9712 4.07888 1.3967" euler="0 0 3.33979" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_81" group="2" type="mesh" mesh="gravel0" pos="12.7545 4.00274 1.39702" euler="0 0 4.8131" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_82" group="2" type="mesh" mesh="gravel3" pos="13.1681 4.77187 1.3853" euler="0 0 2.27649" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_83" group="2" type="mesh" mesh="gravel0" pos="13.6327 4.12044 1.38933" euler="0 0 0.40004" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_84" group="2" type="mesh" mesh="gravel1" pos="13.231 4.58431 1.38713" euler="0 0 5.39966" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_85" group="2" type="mesh" mesh="gravel1" pos="12.8576 3.65805 1.38049" euler="0 0 1.78185" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_86" group="2" type="mesh" mesh="gravel0" pos="12.1853 4.40388 1.39483" euler="0 0 6.27261" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_87" group="2" type="mesh" mesh="gravel1" pos="13.3169 5.08394 1.38799" euler="0 0 4.92971" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_88" group="2" type="mesh" mesh="gravel2" pos="11.8088 3.77583 1.40422" euler="0 0 3.80187" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_89" group="2" type="mesh" mesh="gravel0" pos="13.5076 4.54197 1.39635" euler="0 0 3.63211" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_90" group="2" type="mesh" mesh="gravel0" pos="12.3611 4.00181 1.39041" euler="0 0 1.59318" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_91" group="2" type="mesh" mesh="gravel1" pos="11.0959 4.096 1.39065" euler="0 0 5.58626" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_92" group="2" type="mesh" mesh="gravel1" pos="11.1324 4.53479 1.39154" euler="0 0 0.232795" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_93" group="2" type="mesh" mesh="gravel2" pos="12.1909 3.72705 1.41568" euler="0 0 5.59322" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_94" group="2" type="mesh" mesh="gravel1" pos="11.2827 4.4629 1.38869" euler="0 0 5.14507" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_95" group="2" type="mesh" mesh="gravel1" pos="13.5358 4.98411 1.41767" euler="0 0 4.18022" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_96" group="2" type="mesh" mesh="gravel0" pos="12.077 4.65651 1.38688" euler="0 0 1.514" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_97" group="2" type="mesh" mesh="gravel1" pos="12.0982 4.10523 1.38695" euler="0 0 2.15044" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_101" group="2" type="mesh" mesh="gravel1" pos="10.6694 4.04941 1.38853" euler="0 0 1.03274" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_103" group="2" type="mesh" mesh="gravel2" pos="12.7015 3.89575 1.39941" euler="0 0 1.11755" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_104" group="2" type="mesh" mesh="gravel1" pos="13.0262 4.20866 1.39872" euler="0 0 3.68182" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_105" group="2" type="mesh" mesh="gravel1" pos="12.8856 3.98256 1.39301" euler="0 0 1.36792" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_106" group="2" type="mesh" mesh="gravel3" pos="12.4893 3.72827 1.41718" euler="0 0 5.45453" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_107" group="2" type="mesh" mesh="gravel2" pos="13.681 4.88526 1.42261" euler="0 0 4.16034" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_108" group="2" type="mesh" mesh="gravel3" pos="10.8007 3.58068 1.40558" euler="0 0 2.37713" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_109" group="2" type="mesh" mesh="gravel1" pos="11.5922 4.34304 1.3811" euler="0 0 3.14425" rgba="0.45 0.441 0.432 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_110" group="2" type="mesh" mesh="gravel1" pos="13.4218 3.48861 1.39031" euler="0 0 0.908005" rgba="0.52 0.5096 0.4992 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="fixed_stone_111" group="2" type="mesh" mesh="gravel2" pos="13.7231 4.76937 1.411" euler="0 0 3.21019" rgba="0.37 0.3626 0.3552 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="aggregate0" mesh="aggregate0" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.2288 0.22 0.2134 1" />
+    <geom name="aggregate1" mesh="aggregate1" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.364 0.35 0.3395 1" />
+    <geom name="aggregate2" mesh="aggregate2" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.5096 0.49 0.4753 1" />
+    <geom name="stake0" group="2" type="box" pos="1.27 -0.93 0.154352" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip0_0" type="box" group="2" pos="1.27 -0.93 0.356352" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip0_1" type="box" group="2" pos="1.27 -0.93 0.366352" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake1" group="2" type="box" pos="3.65 -1.11 0.117221" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip1_0" type="box" group="2" pos="3.65 -1.11 0.319221" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip1_1" type="box" group="2" pos="3.65 -1.11 0.329221" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake2" group="2" type="box" pos="5.33 -1.42 0.209866" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip2_0" type="box" group="2" pos="5.33 -1.42 0.411866" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip2_1" type="box" group="2" pos="5.33 -1.42 0.421866" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake3" group="2" type="box" pos="6.37 -2.39 0.14223" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip3_0" type="box" group="2" pos="6.37 -2.39 0.34423" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip3_1" type="box" group="2" pos="6.37 -2.39 0.35423" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake4" group="2" type="box" pos="7.34 -2.48 0.273121" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip4_0" type="box" group="2" pos="7.34 -2.48 0.475121" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip4_1" type="box" group="2" pos="7.34 -2.48 0.485121" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake5" group="2" type="box" pos="8.87 -2.46 0.243475" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip5_0" type="box" group="2" pos="8.87 -2.46 0.445475" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip5_1" type="box" group="2" pos="8.87 -2.46 0.455475" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake6" group="2" type="box" pos="10.85 -1.49 0.247293" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip6_0" type="box" group="2" pos="10.85 -1.49 0.449293" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip6_1" type="box" group="2" pos="10.85 -1.49 0.459293" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake7" group="2" type="box" pos="12.31 -0.56 0.317962" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip7_0" type="box" group="2" pos="12.31 -0.56 0.519962" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip7_1" type="box" group="2" pos="12.31 -0.56 0.529962" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake8" group="2" type="box" pos="6.89 -0.45 0.257524" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip8_0" type="box" group="2" pos="6.89 -0.45 0.459524" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip8_1" type="box" group="2" pos="6.89 -0.45 0.469524" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake9" group="2" type="box" pos="8.96 -0.61 0.236213" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip9_0" type="box" group="2" pos="8.96 -0.61 0.438213" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip9_1" type="box" group="2" pos="8.96 -0.61 0.448213" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake10" group="2" type="box" pos="1.98 1.13 0.145543" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip10_0" type="box" group="2" pos="1.98 1.13 0.347543" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip10_1" type="box" group="2" pos="1.98 1.13 0.357543" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake11" group="2" type="box" pos="4.37 1.02 0.0228912" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip11_0" type="box" group="2" pos="4.37 1.02 0.224891" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip11_1" type="box" group="2" pos="4.37 1.02 0.234891" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake12" group="2" type="box" pos="7.38 0.97 0.187485" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip12_0" type="box" group="2" pos="7.38 0.97 0.389485" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip12_1" type="box" group="2" pos="7.38 0.97 0.399485" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake13" group="2" type="box" pos="-0.95 -1.13 0.0884402" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip13_0" type="box" group="2" pos="-0.95 -1.13 0.29044" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip13_1" type="box" group="2" pos="-0.95 -1.13 0.30044" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake14" group="2" type="box" pos="-1.74 3.3 1.537" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip14_0" type="box" group="2" pos="-1.74 3.3 1.739" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip14_1" type="box" group="2" pos="-1.74 3.3 1.749" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake15" group="2" type="box" pos="-1.74 5.3 1.537" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip15_0" type="box" group="2" pos="-1.74 5.3 1.739" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip15_1" type="box" group="2" pos="-1.74 5.3 1.749" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake16" group="2" type="box" pos="1.31 3.3 1.537" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip16_0" type="box" group="2" pos="1.31 3.3 1.739" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip16_1" type="box" group="2" pos="1.31 3.3 1.749" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake17" group="2" type="box" pos="1.31 5.3 1.537" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip17_0" type="box" group="2" pos="1.31 5.3 1.739" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip17_1" type="box" group="2" pos="1.31 5.3 1.749" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake18" group="2" type="box" pos="4.16 3.3 1.537" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip18_0" type="box" group="2" pos="4.16 3.3 1.739" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip18_1" type="box" group="2" pos="4.16 3.3 1.749" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake19" group="2" type="box" pos="4.16 5.3 1.537" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip19_0" type="box" group="2" pos="4.16 5.3 1.739" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip19_1" type="box" group="2" pos="4.16 5.3 1.749" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake20" group="2" type="box" pos="8.52 3.3 1.53024" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip20_0" type="box" group="2" pos="8.52 3.3 1.73224" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip20_1" type="box" group="2" pos="8.52 3.3 1.74224" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake21" group="2" type="box" pos="8.52 5.3 1.53024" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip21_0" type="box" group="2" pos="8.52 5.3 1.73224" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip21_1" type="box" group="2" pos="8.52 5.3 1.74224" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake22" group="2" type="box" pos="10.41 3.3 1.53687" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip22_0" type="box" group="2" pos="10.41 3.3 1.73887" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip22_1" type="box" group="2" pos="10.41 3.3 1.74887" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake23" group="2" type="box" pos="10.41 5.3 1.537" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip23_0" type="box" group="2" pos="10.41 5.3 1.739" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip23_1" type="box" group="2" pos="10.41 5.3 1.749" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake24" group="2" type="box" pos="13.87 3.3 1.53732" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip24_0" type="box" group="2" pos="13.87 3.3 1.73932" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip24_1" type="box" group="2" pos="13.87 3.3 1.74932" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="stake25" group="2" type="box" pos="13.87 5.3 1.5287" size=".028 .028 .254" rgba=".78 .77 .68 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="strip25_0" type="box" group="2" pos="13.87 5.3 1.7307" size="0.029 0.029 0.056" rgba=".13 .14 .13 1" contype="0" conaffinity="0" />
+    <geom name="strip25_1" type="box" group="2" pos="13.87 5.3 1.7407" size="0.03 0.03 0.021" rgba=".95 .54 .08 1" contype="0" conaffinity="0" />
+    <geom name="timber0_0" type="cylinder" group="2" fromto="3.93 2.85 1.41 4.98 2.85 1.418" size=".061" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="bark" />
+    <geom name="timber0_1" type="cylinder" group="2" fromto="4.99 2.85 1.41 6.04 2.85 1.418" size=".061" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="bark" />
+    <geom name="timber0_2" type="cylinder" group="2" fromto="6.05 2.85 1.41 7.1 2.85 1.418" size=".061" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="bark" />
+    <geom name="timber1_0" type="cylinder" group="2" fromto="4.014 2.85 1.53 5.064 2.85 1.538" size=".061" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="bark" />
+    <geom name="timber1_1" type="cylinder" group="2" fromto="5.074 2.85 1.53 6.124 2.85 1.538" size=".061" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="bark" />
+    <geom name="timber1_2" type="cylinder" group="2" fromto="6.134 2.85 1.53 7.184 2.85 1.538" size=".061" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="bark" />
+    <geom name="stop" type="box" group="2" size=".075 1.25 .17" pos="-3.85 4.30 1.51" rgba=".38 .35 .31 1" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="timber_stop_0" type="cylinder" group="2" pos="14.895 3.48 1.66" size=".077 .31" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="bark" />
+    <geom name="reflector_0" type="cylinder" group="2" pos="14.895 3.48 1.92" size=".079 .03" rgba=".97 .49 .055 1" contype="0" conaffinity="0" />
+    <geom name="timber_stop_1" type="cylinder" group="2" pos="14.895 4.3 1.66" size=".077 .31" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="bark" />
+    <geom name="reflector_1" type="cylinder" group="2" pos="14.895 4.3 1.92" size=".079 .03" rgba=".97 .49 .055 1" contype="0" conaffinity="0" />
+    <geom name="timber_stop_2" type="cylinder" group="2" pos="14.895 5.12 1.66" size=".077 .31" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="bark" />
+    <geom name="reflector_2" type="cylinder" group="2" pos="14.895 5.12 1.92" size=".079 .03" rgba=".97 .49 .055 1" contype="0" conaffinity="0" />
+    <geom name="timber_stop_rail_0" type="cylinder" group="2" fromto="15.01 3.19 1.585 15.01 5.41 1.605" size=".066" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="bark" />
+    <geom name="timber_stop_rail_1" type="cylinder" group="2" fromto="15.01 3.19 1.79 15.01 5.41 1.81" size=".066" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" material="bark" />
+    <geom name="pine0" type="cylinder" group="2" size="0.0888176" fromto="-2.76 2.34 0.60119 -2.76 2.34 5.11819" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine1" type="cylinder" group="2" size="0.0895887" fromto="-2.21 -2.11 -0.550676 -2.21 -2.11 3.25532" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine2" type="cylinder" group="2" size="0.0975595" fromto="-0.21 2.44 0.712302 -0.21 2.44 4.8343" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine3" type="cylinder" group="2" size="0.106603" fromto="0.67 -2.93 -0.814911 0.67 -2.93 3.58359" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine4" type="cylinder" group="2" size="0.0708091" fromto="2.6 1.94 0.0607114 2.6 1.94 3.31371" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine5" type="cylinder" group="2" size="0.0848562" fromto="2.31 -2.16 -0.467528 2.31 -2.16 3.18047" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine6" type="cylinder" group="2" size="0.115578" fromto="3.9 2.36 0.689051 3.9 2.36 5.44305" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine7" type="cylinder" group="2" size="0.109256" fromto="4.3 -2.99 -0.83762 4.3 -2.99 4.31138" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine8" type="cylinder" group="2" size="0.0431861" fromto="5.45 1.78 -0.214334 5.45 1.78 2.24867" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine9" type="cylinder" group="2" size="0.0854726" fromto="6.8 2.18 0.287967 6.8 2.18 4.17297" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine10" type="cylinder" group="2" size="0.0679165" fromto="7.15 -3.41 -0.182539 7.15 -3.41 4.25546" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine11" type="cylinder" group="2" size="0.115429" fromto="8.88 2.13 0.314064 8.88 2.13 5.30506" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine12" type="cylinder" group="2" size="0.0715445" fromto="9.65 -3.77 -0.480019 9.65 -3.77 3.56298" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine13" type="cylinder" group="2" size="0.057933" fromto="10.2 1.93 -0.108962 10.2 1.93 2.90704" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine14" type="cylinder" group="2" size="0.0944679" fromto="13.14 2.45 0.822393 13.14 2.45 5.73439" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine15" type="cylinder" group="2" size="0.081113" fromto="13.6 -1.96 -0.372556 13.6 -1.96 4.14444" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine16" type="cylinder" group="2" size="0.0517653" fromto="14.8 1.66 1.05727 14.8 1.66 3.91527" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine17" type="cylinder" group="2" size="0.0709245" fromto="14.5 -1.36 0.29578 14.5 -1.36 3.46978" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine18" type="cylinder" group="2" size="0.100009" fromto="15.55 0.23 0.798419 15.55 0.23 5.71042" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine19" type="cylinder" group="2" size="0.0915771" fromto="15.43 -2.53 1.28572 15.43 -2.53 5.40772" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine20" type="cylinder" group="2" size="0.0802891" fromto="15.81 3.46 1.89953 15.81 3.46 5.27893" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine21" type="cylinder" group="2" size="0.0806022" fromto="15.67 4.97 1.9314 15.67 4.97 5.4609" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine22" type="cylinder" group="2" size="0.0725225" fromto="-3.04165 -5.72423 -0.777097 -3.04165 -5.72423 2.48198" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine23" type="cylinder" group="2" size="0.0683292" fromto="-1.57426 -4.63608 -1.21944 -1.57426 -4.63608 1.92739" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine24" type="cylinder" group="2" size="0.0580101" fromto="-0.348976 -5.24952 -1.25135 -0.348976 -5.24952 1.9648" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine25" type="cylinder" group="2" size="0.0508139" fromto="0.91701 -4.96659 -1.0194 0.91701 -4.96659 2.37741" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine26" type="cylinder" group="2" size="0.0776724" fromto="2.03263 -4.12441 -0.674946 2.03263 -4.12441 3.37038" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine27" type="cylinder" group="2" size="0.0775025" fromto="4.19531 -4.42052 -1.20653 4.19531 -4.42052 2.58563" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine28" type="cylinder" group="2" size="0.068551" fromto="5.17327 -5.71199 -1.75011 5.17327 -5.71199 1.45242" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine29" type="cylinder" group="2" size="0.0735647" fromto="6.89359 -5.06625 -1.20456 6.89359 -5.06625 2.36027" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine30" type="cylinder" group="2" size="0.0843614" fromto="7.61736 -4.85456 -1.23684 7.61736 -4.85456 2.63291" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine31" type="cylinder" group="2" size="0.0635524" fromto="8.93332 -5.64862 -1.74585 8.93332 -5.64862 1.60891" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine32" type="cylinder" group="2" size="0.0602298" fromto="11.0102 -6.13236 -0.764335 11.0102 -6.13236 2.16942" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine33" type="cylinder" group="2" size="0.0629556" fromto="11.7539 -4.78146 -1.38412 11.7539 -4.78146 1.52822" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine34" type="cylinder" group="2" size="0.0870091" fromto="13.0718 -6.28203 -0.0339587 13.0718 -6.28203 4.24193" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine35" type="cylinder" group="2" size="0.0494568" fromto="14.5384 -4.14588 -0.38733 14.5384 -4.14588 2.59463" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine36" type="cylinder" group="2" size="0.057064" fromto="-2.82186 6.00421 1.74405 -2.82186 6.00421 4.80772" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine37" type="cylinder" group="2" size="0.0598163" fromto="-2.03777 6.06762 1.62574 -2.03777 6.06762 4.7043" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine38" type="cylinder" group="2" size="0.057252" fromto="-0.13933 6.10363 2.16655 -0.13933 6.10363 5.35526" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine39" type="cylinder" group="2" size="0.0580239" fromto="1.35751 6.14628 1.99996 1.35751 6.14628 5.18111" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine40" type="cylinder" group="2" size="0.055194" fromto="2.79809 5.91368 1.55185 2.79809 5.91368 4.75557" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine41" type="cylinder" group="2" size="0.0436036" fromto="3.52465 6.36019 2.50508 3.52465 6.36019 5.23913" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine42" type="cylinder" group="2" size="0.0873385" fromto="4.85997 6.27323 2.17601 4.85997 6.27323 6.29416" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine43" type="cylinder" group="2" size="0.0715401" fromto="6.76766 5.83478 1.36541 6.76766 5.83478 5.5712" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine44" type="cylinder" group="2" size="0.0575425" fromto="7.56041 5.93609 1.35489 7.56041 5.93609 4.77446" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine45" type="cylinder" group="2" size="0.0561199" fromto="9.03499 6.05678 1.6743 9.03499 6.05678 4.66046" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine46" type="cylinder" group="2" size="0.0605032" fromto="10.7538 6.14223 2.07582 10.7538 6.14223 4.76947" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine47" type="cylinder" group="2" size="0.0481252" fromto="12.2788 5.89943 1.60414 12.2788 5.89943 4.69658" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine48" type="cylinder" group="2" size="0.0657186" fromto="13.1066 5.90414 1.63858 13.1066 5.90414 5.14081" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="pine49" type="cylinder" group="2" size="0.0664929" fromto="14.6282 5.99659 1.85524 14.6282 5.99659 6.20871" material="bark" contype="1" conaffinity="30" friction=".84 .003 .0001" solref=".006 1" solimp=".96 .99 .001" />
+    <geom name="canopy0" mesh="canopy0" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.42 0.49 0.55 1" material="needle" />
+    <geom name="canopy1" mesh="canopy1" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.55 0.56 0.58 1" material="needle" />
+    <geom name="canopy2" mesh="canopy2" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.71 0.71 0.69 1" material="needle" />
+    <geom name="canopy3" mesh="canopy3" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.86 0.78 0.82 1" material="needle" />
+    <geom name="tufts0" mesh="tufts0" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.37 0.37 0.144 1" />
+    <geom name="tufts1" mesh="tufts1" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.24 0.3 0.116 1" />
+    <geom name="tufts2" mesh="tufts2" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.53 0.45 0.208 1" />
+    <geom name="tufts3" mesh="tufts3" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.35 0.403 0.19 1" />
+    <geom name="ridge0" mesh="ridge0" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.26 0.324 0.23 1" />
+    <geom name="ridge1" mesh="ridge1" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.292 0.383 0.334 1" />
+    <geom name="ridge2" mesh="ridge2" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.369 0.439 0.48 1" />
+    <geom name="treeline0" mesh="treeline0" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.156 0.249 0.167 1" />
+    <geom name="treeline1" mesh="treeline1" type="mesh" group="2" density="0" contype="0" conaffinity="0" rgba="0.223 0.285 0.197 1" />
+  </worldbody>
+  <visual>
+    <map znear=".008" zfar="74" shadowscale="1.12" shadowclip="8.6" fogstart="2.90" fogend="29." haze=".19" />
+    <rgba fog=".72 .77 .8 1" haze=".8 .84 .83 1" />
+    <quality shadowsize="4096" offsamples="4" />
+    <headlight ambient=".41 .42 .45" diffuse=".17 .17 .18" specular=".11 .11 .13" />
+  </visual>
+</mujoco>
